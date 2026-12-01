@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Livia Baungartner · portfólio UGC</title>
-<meta name="description" content="Livia Baungartner, UGC creator de beleza, comida, fitness e tech em Curitiba. Vídeos prontos pra anúncio.">
+<meta name="description" content="Livia Baungartner, UGC creator de aplicativos, eletrônicos, gastronomia, autocuidado e fashion em Curitiba. Vídeos prontos pra anúncio.">
 
 <!-- Prévia do link no WhatsApp (se o endereço do site mudar, troque aqui também). -->
 <meta property="og:title" content="Livia Baungartner · portfólio UGC">
@@ -77,6 +77,11 @@ section,.npag{scroll-margin-top:72px}
 .menu a:not(.btn){font:400 19px/1 var(--serif);text-decoration:none}
 .menu a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 .menu .btn{min-height:42px;padding:10px 18px}
+.idioma{display:inline-flex;align-items:stretch;min-height:42px;padding:0;border:var(--linha);background:var(--creme);cursor:pointer;flex:none;transition:transform .15s,box-shadow .15s}
+.idioma:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--tinta)}
+.idioma span{display:grid;place-items:center;min-width:40px;padding:0 8px;font:700 12px/1 var(--sans);letter-spacing:.14em;color:var(--tinta)}
+.idioma span.ativo{background:var(--tinta);color:var(--creme)}
+.nav-acoes{display:flex;align-items:center;gap:10px}
 .nav-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:var(--linha);background:var(--limao);font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:var(--tinta);cursor:pointer}
 
 /* ---------- capa ---------- */
@@ -192,6 +197,9 @@ section,.npag{scroll-margin-top:72px}
 .vbox:hover .play{transform:scale(1.08)}
 .vbox.tocando .play{opacity:0}
 .vbox.vazio{cursor:default}
+.vbox .yt-capa{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .3s}
+.vbox.yt:hover .yt-capa{transform:scale(1.06)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#000}
 
 /* ---------- nichos ---------- */
 .nichos{padding-top:90px}
@@ -213,6 +221,7 @@ section,.npag{scroll-margin-top:72px}
 .seta{width:48px;height:48px;display:grid;place-items:center;border:var(--linha);background:var(--limao);color:var(--tinta);font:700 20px/1 var(--sans);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .seta:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--tinta)}
 .seta[disabled]{opacity:.4;cursor:default}
+.aviso[hidden]{display:none}
 .aviso{display:inline-block;margin:-6px 0 18px;padding:4px 12px;border:1.5px dashed var(--tinta);background:rgba(255,255,255,.6);font-size:13px}
 .trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*28px)/4);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 8px 18px;margin:0 -8px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
 .trilho::-webkit-scrollbar{display:none}
@@ -288,8 +297,11 @@ section,.npag{scroll-margin-top:72px}
 /* ---------- player ---------- */
 .player{position:fixed;inset:0;z-index:100;background:rgba(43,18,25,.88);display:flex;align-items:center;justify-content:center;padding:24px}
 .player[hidden]{display:none}
-.player-box{position:relative;height:min(88vh,860px);aspect-ratio:9/16;max-width:100%}
-.player-box video{width:100%;height:100%;background:#000;border:var(--linha);object-fit:contain}
+.player-box{position:relative;height:min(82vh,820px);aspect-ratio:9/16;max-width:100%}
+.player-box video,.player-box iframe{width:100%;height:100%;background:#000;border:var(--linha);object-fit:contain}
+.player-box video[hidden]{display:none}
+.player-link{position:absolute;left:0;right:0;bottom:-34px;text-align:center;color:var(--creme);font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em}
+.player-link[hidden]{display:none}
 .player-fechar{position:absolute;top:-14px;right:-14px;z-index:2;width:46px;height:46px;border:var(--linha);background:var(--limao);color:var(--tinta);font:700 22px/1 var(--sans);cursor:pointer}
 
 /* ---------- tablet ---------- */
@@ -317,7 +329,12 @@ section,.npag{scroll-margin-top:72px}
 @media (max-width:520px){
   .wrap{padding:0 16px}
   .menu{padding:12px 16px 20px}
-  .logo{font-size:32px}
+  .logo{font-size:30px}
+  .nav-in{gap:10px}
+  .nav-acoes{gap:8px}
+  .idioma span{min-width:34px;padding:0 6px}
+  .nav-toggle{padding:8px 10px;white-space:nowrap}
+  .prova span{letter-spacing:.04em}
   .capa{padding:36px 0 56px}
   .capa-nome{font-size:clamp(64px,19vw,84px)}
   .capa-nichos{font-size:21px}
@@ -359,18 +376,21 @@ section,.npag{scroll-margin-top:72px}
 </head>
 <body>
 
-<div class="topbar">✦ Agenda aberta pra novas marcas ✦</div>
+<div class="topbar" data-t="topbar">✦ Agenda aberta pra novas marcas ✦</div>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="logo" id="logo" href="#capa"></a>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu">☰ menu</button>
     <nav class="menu" id="menu" aria-label="Menu">
-      <a href="#sobre">Sobre mim</a>
-      <a href="#destaques">Destaques</a>
-      <a href="#nichos">Nichos</a>
-      <a href="#depoimentos">O que as marcas falam</a>
-      <a class="btn btn-limao" href="#contato">Falar comigo</a>
+      <a href="#sobre" data-t="menuSobre">Sobre mim</a>
+      <a href="#destaques" data-t="menuDest">Destaques</a>
+      <a href="#nichos" data-t="menuNichos">Nichos</a>
+      <a href="#depoimentos" data-t="menuDepo">O que as marcas falam</a>
+      <a class="btn btn-limao" href="#contato" data-t="falar">Falar comigo</a>
     </nav>
+    <div class="nav-acoes">
+      <button class="idioma" id="btnIdioma" type="button"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu">☰ menu</button>
+    </div>
   </div>
 </header>
 
@@ -385,8 +405,8 @@ section,.npag{scroll-margin-top:72px}
         <p class="capa-frase" id="capaFrase"></p>
         <ul class="provas" id="provas"></ul>
         <div class="capa-btns">
-          <a class="btn btn-limao" href="#destaques">Ver meus melhores vídeos</a>
-          <a class="btn" href="#contato">Falar comigo</a>
+          <a class="btn btn-limao" href="#destaques" data-t="verVideos">Ver meus melhores vídeos</a>
+          <a class="btn" href="#contato" data-t="falar">Falar comigo</a>
         </div>
       </div>
       <div class="capa-vis" aria-hidden="false">
@@ -420,20 +440,20 @@ section,.npag{scroll-margin-top:72px}
   <!-- 2. SOBRE MIM -->
   <section id="sobre" class="sobre">
     <div class="wrap">
-      <h2 class="sobre-tit">Sou creator com um <em class="cur rosa-t">olho</em> pra conteúdo e uma <em class="cur limao-t">paixão</em> por vender</h2>
+      <h2 class="sobre-tit" data-t="sobreTit">Sou creator com um <em class="cur rosa-t">olho</em> pra conteúdo e uma <em class="cur limao-t">paixão</em> por vender</h2>
       <div class="cartao">
         <div class="cartao-in">
           <div class="sobre-foto">
             <div class="celular"><span class="ilha"></span><div class="cel-tela" id="celTela"></div></div>
-            <span class="eu-mesma">eu mesma</span>
+            <span class="eu-mesma" data-t="euMesma">eu mesma</span>
           </div>
           <div class="ficha">
-            <span class="etq-rosa">Prazer!</span>
+            <span class="etq-rosa" data-t="prazer">Prazer!</span>
             <p class="cur ficha-nome" id="fichaNome"></p>
-            <div class="ficha-linha"><span class="ficha-rot">quem eu sou</span><div id="sobreTexto"></div></div>
-            <div class="ficha-linha"><span class="ficha-rot">nichos</span><p class="cur ficha-nichos" id="fichaNichos"></p></div>
-            <div class="ficha-linha"><span class="ficha-rot">diferenciais</span><ul class="difs" id="diferenciais"></ul></div>
-            <p class="selo-metodo">✦ Formada no Método Profissão do Futuro · aluna da Rafa Chagas</p>
+            <div class="ficha-linha"><span class="ficha-rot" data-t="rotQuem">quem eu sou</span><div id="sobreTexto"></div></div>
+            <div class="ficha-linha"><span class="ficha-rot" data-t="rotNichos">nichos</span><p class="cur ficha-nichos" id="fichaNichos"></p></div>
+            <div class="ficha-linha"><span class="ficha-rot" data-t="rotDifs">diferenciais</span><ul class="difs" id="diferenciais"></ul></div>
+            <p class="selo-metodo" data-t="seloMetodo">✦ Formada no Método Profissão do Futuro · aluna da Rafa Chagas</p>
           </div>
         </div>
       </div>
@@ -446,8 +466,8 @@ section,.npag{scroll-margin-top:72px}
   <section id="destaques" class="destaques">
     <div class="wrap">
       <div class="dest-cab">
-        <h2 class="cur">meus melhores vídeos</h2>
-        <p class="etq">Destaques · toque pra ver com som</p>
+        <h2 class="cur" data-t="destTit">meus melhores vídeos</h2>
+        <p class="etq" data-t="destSub">Destaques · toque pra ver com som</p>
       </div>
       <div class="dest-grid" id="destGrid"></div>
     </div>
@@ -456,8 +476,8 @@ section,.npag{scroll-margin-top:72px}
   <!-- 4. CONTEÚDO POR NICHOS -->
   <section id="nichos" class="nichos">
     <div class="wrap nichos-cab">
-      <p class="cur">escolha o seu</p>
-      <h2>Conteúdo por nichos</h2>
+      <p class="cur" data-t="escolha">escolha o seu</p>
+      <h2 data-t="nichosTit">Conteúdo por nichos</h2>
       <ul class="atalhos" id="atalhos"></ul>
     </div>
     <div id="nichoPaginas"></div>
@@ -467,7 +487,7 @@ section,.npag{scroll-margin-top:72px}
   <section id="depoimentos" class="depo">
     <div class="faixa-vinho mq" id="faixaVinho" aria-label="Marcas"></div>
     <div class="wrap">
-      <div class="depo-cab"><h2>O que as marcas falam</h2></div>
+      <div class="depo-cab"><h2 data-t="menuDepo">O que as marcas falam</h2></div>
       <div class="depo-bloco">
         <div class="depo-janela"><div class="depo-trilho" id="depoTrilho"></div></div>
         <div class="depo-nav">
@@ -477,7 +497,7 @@ section,.npag{scroll-margin-top:72px}
         </div>
       </div>
       <div class="marcas-lista">
-        <p class="etq">Marcas que já atendi</p>
+        <p class="etq" data-t="marcasTit">Marcas que já atendi</p>
         <ul id="marcasLista"></ul>
       </div>
     </div>
@@ -487,8 +507,8 @@ section,.npag{scroll-margin-top:72px}
   <section id="contato" class="contato">
     <div class="wrap">
       <div class="contato-cab">
-        <h2 class="cur">bora trabalhar juntas?</h2>
-        <p>Me conta da sua marca e do seu produto que a gente encontra o vídeo certo.</p>
+        <h2 class="cur" data-t="boraTit">bora trabalhar juntas?</h2>
+        <p data-t="boraTxt">Me conta da sua marca e do seu produto que a gente encontra o vídeo certo.</p>
         <div class="contato-btns" id="contatoBtns"></div>
       </div>
       <div class="contato-grid" id="contatoGrid">
@@ -501,7 +521,7 @@ section,.npag{scroll-margin-top:72px}
 
 <footer class="rodape">
   <p class="cur" id="rodapeNome"></p>
-  <p>UGC creator · aluna da Rafa Chagas</p>
+  <p data-t="rodape">UGC creator · aluna da Rafa Chagas</p>
 </footer>
 
 <a class="zap-fixo" id="zapFixo" target="_blank" rel="noopener"></a>
@@ -510,6 +530,7 @@ section,.npag{scroll-margin-top:72px}
   <div class="player-box">
     <button class="player-fechar" id="playerFechar" aria-label="Fechar vídeo">✕</button>
     <video id="playerVideo" controls playsinline></video>
+    <a class="player-link" id="playerLink" target="_blank" rel="noopener" hidden></a>
   </div>
 </div>
 
@@ -525,11 +546,119 @@ const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '');
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const linkSocial = /instagram\.com|tiktok\.com|drive\.google|youtu\.?be|vm\.tiktok/i;
+const linkSocial = /instagram\.com|tiktok\.com|drive\.google|vm\.tiktok/i;
+/* pega o código do vídeo num link do YouTube (shorts, watch, youtu.be ou embed) */
+const idYouTube = s => { const m = String(s || '').match(/(?:youtube\.com\/(?:shorts\/|embed\/|watch\?(?:.*&)?v=)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : ''; };
+const ytEmbed = (id, extra) => `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0&modestbranding=1&${extra}`;
 
 const ICONE_ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
 const ICONE_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>';
 const ICONE_INSTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
+
+/* ---- idioma: PT ou EN ----
+   Ordem: link com ?lang=en (ou ?lang=pt) > escolha salva no navegador > português */
+const TEXTOS = {
+  pt: {
+    topbar: '✦ Agenda aberta pra novas marcas ✦',
+    menuSobre: 'Sobre mim', menuDest: 'Destaques', menuNichos: 'Nichos', menuDepo: 'O que as marcas falam',
+    falar: 'Falar comigo', verVideos: 'Ver meus melhores vídeos',
+    sobreTit: 'Sou creator com um <em class="cur rosa-t">olho</em> pra conteúdo e uma <em class="cur limao-t">paixão</em> por vender',
+    euMesma: 'eu mesma', prazer: 'Prazer!', rotQuem: 'quem eu sou', rotNichos: 'nichos', rotDifs: 'diferenciais',
+    seloMetodo: '✦ Formada no Método Profissão do Futuro · aluna da Rafa Chagas',
+    destTit: 'meus melhores vídeos', destSub: 'Destaques · toque pra ver com som',
+    escolha: 'escolha o seu', nichosTit: 'Conteúdo por nichos', marcasTit: 'Marcas que já atendi',
+    boraTit: 'bora trabalhar juntas?', boraTxt: 'Me conta da sua marca e do seu produto que a gente encontra o vídeo certo.',
+    rodape: 'UGC creator · aluna da Rafa Chagas',
+    trocar: 'Switch to English',
+    ugcDe: 'UGC creator de ', pagina: 'página', video1: 'vídeo', videos: 'vídeos',
+    anteriores: 'Vídeos anteriores de ', proximos: 'Próximos vídeos de ',
+    assistir: 'Assistir com som: ', noYouTube: 'Assistir no YouTube ↗', depo: 'Depoimento', de: 'de', fotoDe: 'Foto de ', diaADia: ' no dia a dia',
+    zap: 'Chamar no WhatsApp', email: 'Mandar um e-mail',
+    msg: n => `Oi, ${n}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.`,
+    assunto: 'Vídeos UGC pra minha marca',
+    formEtq: 'orçamento sem compromisso', formTit: 'Me conta do seu produto',
+    fNome: 'Seu nome', fEmpresa: 'Empresa', fProduto: 'Produto', fPrazo: 'Prazo', fZap: 'WhatsApp',
+    phProduto: 'o que você quer divulgar', phPrazo: 'ex.: até dia 20',
+    enviar: 'Pedir orçamento', enviando: 'Enviando…', deNovo: 'Tentar de novo',
+    erro: 'Não consegui enviar agora. Me chama direto por aqui:', ok: 'Recebi! Te chamo em breve.'
+  },
+  en: {
+    topbar: '✦ Now booking new brands ✦',
+    menuSobre: 'About me', menuDest: 'Highlights', menuNichos: 'Niches', menuDepo: 'What brands say',
+    falar: 'Let’s talk', verVideos: 'See my best videos',
+    sobreTit: 'I’m a creator with an <em class="cur rosa-t">eye</em> for content and a <em class="cur limao-t">passion</em> for selling',
+    euMesma: 'that’s me', prazer: 'Nice to meet you!', rotQuem: 'who I am', rotNichos: 'niches', rotDifs: 'what sets me apart',
+    seloMetodo: '✦ Trained in the Profissão do Futuro Method · Rafa Chagas student',
+    destTit: 'my best videos', destSub: 'Highlights · tap to watch with sound',
+    escolha: 'pick yours', nichosTit: 'Content by niche', marcasTit: 'Brands I’ve worked with',
+    boraTit: 'shall we work together?', boraTxt: 'Tell me about your brand and your product, and we’ll find the right video.',
+    rodape: 'UGC creator · Rafa Chagas student',
+    trocar: 'Mudar para português',
+    ugcDe: 'UGC creator for ', pagina: 'page', video1: 'video', videos: 'videos',
+    anteriores: 'Previous videos: ', proximos: 'Next videos: ',
+    assistir: 'Watch with sound: ', noYouTube: 'Watch on YouTube ↗', depo: 'Testimonial', de: 'of', fotoDe: 'Photo of ', diaADia: ' in everyday life',
+    zap: 'Message me on WhatsApp', email: 'Send me an email',
+    msg: n => `Hi, ${n}! I saw your portfolio and I'd like to talk about videos for my brand.`,
+    assunto: 'UGC videos for my brand',
+    formEtq: 'free quote', formTit: 'Tell me about your product',
+    fNome: 'Your name', fEmpresa: 'Company', fProduto: 'Product', fPrazo: 'Deadline', fZap: 'WhatsApp',
+    phProduto: 'what you want to promote', phPrazo: 'e.g. by the 20th',
+    enviar: 'Request a quote', enviando: 'Sending…', deNovo: 'Try again',
+    erro: 'I couldn’t send it right now. Reach me here instead:', ok: 'Got it! I’ll get back to you soon.'
+  }
+};
+function lerIdioma() {
+  let salvo = '';
+  try { salvo = localStorage.getItem('idioma') || ''; } catch (e) {}
+  const doLink = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+  const l = doLink || salvo;
+  return l === 'en' ? 'en' : 'pt';
+}
+const IDIOMA = lerIdioma();
+const t = k => TEXTOS[IDIOMA][k];
+
+/* junta os DADOS com as traduções de DADOS.ingles (o que estiver vazio em inglês usa o português) */
+function dadosNoIdioma() {
+  const D = DADOS;
+  const E = D.ingles || {};
+  if (IDIOMA !== 'en') {
+    return Object.assign({}, D, {nichos: (D.nichos || []).map(n => Object.assign({}, n, {rotulo: n.nome}))});
+  }
+  const ou = (en, pt) => (en !== undefined && en !== null && en !== '' && !(Array.isArray(en) && !en.length)) ? en : pt;
+  return Object.assign({}, D, {
+    frase: ou(E.frase, D.frase),
+    nichosResumo: ou(E.nichosResumo, D.nichosResumo),
+    sobreTexto: (D.sobreTexto || []).map((p, i) => ou((E.sobreTexto || [])[i], p)),
+    diferenciais: (D.diferenciais || []).map((d, i) => ou((E.diferenciais || [])[i], d)),
+    formatos: ou(E.formatos, D.formatos),
+    provas: (D.provas || []).map((p, i) => Object.assign({}, p, {rotulo: ou(((E.provas || [])[i] || {}).rotulo, p.rotulo)})),
+    duvidas: (D.duvidas || []).map((d, i) => {
+      const e = (E.duvidas || [])[i] || {};
+      return Object.assign({}, d, {pergunta: ou(e.pergunta, d.pergunta), resposta: ou(e.resposta, d.resposta)});
+    }),
+    destaques: (D.destaques || []).map(d => Object.assign({}, d, {titulo: palavra(d.titulo), nicho: palavra(d.nicho), formato: palavra(d.formato)})),
+    nichos: (D.nichos || []).map(n => Object.assign({}, n, {
+      rotulo: ou((E.nichos || {})[n.nome], n.nome),
+      videos: (n.videos || []).map(v => Object.assign({}, v, {titulo: palavra(v.titulo)}))
+    }))
+  });
+  function palavra(p) { return (p && (E.palavras || {})[p]) || p; }
+}
+
+function aplicarIdioma() {
+  document.documentElement.lang = IDIOMA === 'en' ? 'en' : 'pt-BR';
+  $$('[data-t]').forEach(el => { el.innerHTML = t(el.dataset.t); });
+  const b = $('#btnIdioma');
+  $$('span', b).forEach(s => s.classList.toggle('ativo', s.dataset.l === IDIOMA));
+  b.setAttribute('aria-label', t('trocar'));
+  b.title = t('trocar');
+  b.addEventListener('click', () => {
+    try { localStorage.setItem('idioma', IDIOMA === 'en' ? 'pt' : 'en'); } catch (e) {}
+    const u = new URL(location.href);
+    u.searchParams.set('lang', IDIOMA === 'en' ? 'pt' : 'en');
+    location.replace(u.href);
+  });
+}
 
 /* ---- lacunas: o espaço listrado com a dica do que colocar ---- */
 const lacunaTxt = dica => `<span class="lacuna-txt" title="Troque no objeto DADOS">${esc(dica)}</span>`;
@@ -544,12 +673,18 @@ function foto(src, alt, dica, caminho, mini) {
 }
 function vbox(src, {titulo = '', dica = '', caminho = '', primeiro = false, poster = ''} = {}) {
   if (!src) return `<div class="vbox vazio">${lacunaMidia('🎬', dica, caminho)}</div>`;
+  const yt = idYouTube(src);
+  if (yt) {
+    return `<div class="vbox yt" data-yt="${yt}" data-titulo="${esc(titulo)}" ${primeiro ? 'data-primeiro="1"' : ''} tabindex="0" role="button" aria-label="${esc(t('assistir') + (titulo || t('video1')))}">
+      <img class="yt-capa" src="${esc(poster || `midia/capas/${yt}.jpg`)}" data-reserva="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" ${primeiro ? '' : 'loading="lazy"'}>
+      <span class="play" aria-hidden="true">▶</span></div>`;
+  }
   if (linkSocial.test(src)) {
     console.warn('Link de rede social não toca na tag video. Falta o arquivo .mp4 em: ' + caminho, src);
-    return `<div class="vbox vazio">${lacunaMidia('🎬', 'Link de Reels, TikTok ou Drive não toca aqui. Exporte o .mp4 e salve em:', caminho)}</div>`;
+    return `<div class="vbox vazio">${lacunaMidia('🎬', 'Link de Reels, TikTok ou Drive não toca aqui. Use o link do YouTube ou exporte o .mp4 e salve em:', caminho)}</div>`;
   }
   const limpo = src.split('#')[0];
-  return `<div class="vbox" data-src="${esc(limpo)}" data-titulo="${esc(titulo)}" data-dica="${esc(dica)}" data-caminho="${esc(caminho || limpo)}" ${primeiro ? 'data-primeiro="1"' : ''} tabindex="0" role="button" aria-label="Assistir com som: ${esc(titulo || 'vídeo')}">
+  return `<div class="vbox" data-src="${esc(limpo)}" data-titulo="${esc(titulo)}" data-dica="${esc(dica)}" data-caminho="${esc(caminho || limpo)}" ${primeiro ? 'data-primeiro="1"' : ''} tabindex="0" role="button" aria-label="${esc(t('assistir') + (titulo || t('video1')))}">
     <video src="${esc(limpo)}#t=0.1" preload="metadata" muted playsinline loop ${primeiro && !reduz ? 'autoplay' : ''} ${poster ? `poster="${esc(poster)}"` : ''}></video>
     <span class="play" aria-hidden="true">▶</span></div>`;
 }
@@ -564,15 +699,16 @@ function faixa(el, itens, render, sep) {
 
 function contato(D) {
   const primeiroNome = (D.nome || '').trim().split(/\s+/)[0] || '';
-  const msg = `Oi, ${primeiroNome}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.`;
+  const msg = t('msg')(primeiroNome);
   const num = String(D.whatsapp || '').replace(/\D/g, '');
-  if (num) return {href: `https://wa.me/${num}?text=${encodeURIComponent(msg)}`, rotulo: 'Chamar no WhatsApp', icone: ICONE_ZAP};
-  if (D.email) return {href: `mailto:${D.email}?subject=${encodeURIComponent('Vídeos UGC pra minha marca')}&body=${encodeURIComponent(msg)}`, rotulo: 'Mandar um e-mail', icone: ICONE_MAIL};
+  if (num) return {href: `https://wa.me/${num}?text=${encodeURIComponent(msg)}`, rotulo: t('zap'), icone: ICONE_ZAP};
+  if (D.email) return {href: `mailto:${D.email}?subject=${encodeURIComponent(t('assunto'))}&body=${encodeURIComponent(msg)}`, rotulo: t('email'), icone: ICONE_MAIL};
   return null;
 }
 
 function montar() {
-  const D = DADOS;
+  aplicarIdioma();
+  const D = dadosNoIdioma();
   const nomes = (D.nome || '').trim().split(/\s+/);
 
   /* métricas: só cria o script do Umami se tiver ID */
@@ -589,28 +725,28 @@ function montar() {
   $('#capaNome').innerHTML = nomes.length > 1
     ? `<span>${esc(nomes[0])}</span><span class="n2">${esc(nomes.slice(1).join(' '))}</span>`
     : `<span>${esc(D.nome || 'Seu nome')}</span>`;
-  $('#capaNichos').innerHTML = 'UGC creator de ' + txt(D.nichosResumo, 'seus nichos');
+  $('#capaNichos').innerHTML = t('ugcDe') + txt(D.nichosResumo, 'seus nichos');
   $('#capaFrase').innerHTML = txt(D.frase, 'frase curta do que você faz pela marca');
   $('#provas').innerHTML = (D.provas || []).map(p =>
     `<li class="prova"><strong>${txt(p.numero, p.dica || 'nº')}</strong><span>${esc(p.rotulo)}</span></li>`).join('');
-  $('#camTela').innerHTML = foto(D.fotoCapa, 'Foto de ' + D.nome,
+  $('#camTela').innerHTML = foto(D.fotoCapa, t('fotoDe') + D.nome,
     'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível', 'midia/capa.jpg')
     + '<span class="cam-rec">● REC 00:15</span>';
-  $('#polaroidFoto').innerHTML = foto(D.fotoSobre, D.nome + ' no dia a dia', 'Foto sua no dia a dia', 'midia/sobre.jpg');
+  $('#polaroidFoto').innerHTML = foto(D.fotoSobre, D.nome + t('diaADia'), 'Foto sua no dia a dia', 'midia/sobre.jpg');
   $('#tirinha').innerHTML = [1, 2, 3].map(() =>
     `<div class="quadro">${foto(D.fotoCapa, '', '', 'midia/capa.jpg', true)}</div>`).join('');
 
   /* faixa de formatos e nichos */
-  const itensFaixa = [...(D.formatos || []), ...(D.nichos || []).map(n => n.nome.charAt(0).toUpperCase() + n.nome.slice(1))];
-  faixa($('#faixaFormatos'), itensFaixa, t => `<span>${esc(t)}</span>`, '<span class="sep">✦</span>');
+  const itensFaixa = [...(D.formatos || []), ...(D.nichos || []).map(n => n.rotulo.charAt(0).toUpperCase() + n.rotulo.slice(1))];
+  faixa($('#faixaFormatos'), itensFaixa, x => `<span>${esc(x)}</span>`, '<span class="sep">✦</span>');
 
   /* sobre mim */
-  $('#celTela').innerHTML = foto(D.fotoSobre, D.nome + ' no dia a dia',
+  $('#celTela').innerHTML = foto(D.fotoSobre, D.nome + t('diaADia'),
     'Você no dia a dia: gravando, na rotina, com produto na mão', 'midia/sobre.jpg');
   $('#fichaNome').textContent = D.nome;
   const dicasSobre = ['quem você é e onde mora', 'sua rotina e por que as marcas do seu nicho combinam com você'];
-  $('#sobreTexto').innerHTML = (D.sobreTexto || []).map((t, i) =>
-    `<p>${txt(t, dicasSobre[i] || 'mais um parágrafo curto')}</p>`).join('');
+  $('#sobreTexto').innerHTML = (D.sobreTexto || []).map((p, i) =>
+    `<p>${txt(p,dicasSobre[i] || 'mais um parágrafo curto')}</p>`).join('');
   $('#fichaNichos').innerHTML = txt(D.nichosResumo, 'seus nichos');
   $('#diferenciais').innerHTML = (D.diferenciais || []).map(d => `<li>${esc(d)}</li>`).join('');
 
@@ -627,33 +763,34 @@ function montar() {
     <article class="dcard dcard-${cores[i]}">
       <span class="sticker" aria-hidden="true">${adesivos[i]}</span>
       ${d.res ? `<span class="res">🔥 ${esc(d.res)}</span>` : ''}
-      ${vbox(d.video, {titulo: d.titulo, primeiro: i === 0, poster: d.capa,
-        dica: i === 0 ? 'Seu vídeo mais forte. Os melhores na frente, não os mais recentes' : 'Os melhores na frente, não os mais recentes',
+      ${vbox(d.video, {titulo: d.titulo || `destaque ${i + 1} ${d.nicho || ''}`, primeiro: i === 0, poster: d.capa,
+        dica: i === 0 ?'Seu vídeo mais forte. Os melhores na frente, não os mais recentes' : 'Os melhores na frente, não os mais recentes',
         caminho: `midia/destaques/${i + 1}.mp4`})}
-      <h3>${txt(d.titulo, 'título curto do vídeo')}</h3>
+      ${d.titulo ? `<h3>${esc(d.titulo)}</h3>` : ''}
       <p class="tags"><span>${txt(d.nicho, 'nicho')}</span><span>${txt(d.formato, 'ADS, review, unboxing…')}</span></p>
     </article>`).join('');
 
   /* nichos: uma página por nicho */
   const nichos = D.nichos || [];
-  $('#atalhos').innerHTML = nichos.map(n => `<li><a href="#nicho-${slug(n.nome)}">${esc(n.nome)}</a></li>`).join('');
+  $('#atalhos').innerHTML = nichos.map(n => `<li><a href="#nicho-${slug(n.nome)}">${esc(n.rotulo)}</a></li>`).join('');
   $('#nichoPaginas').innerHTML = nichos.map((n, i) => {
     const lista = (n.videos && n.videos.length) ? n.videos : [{}, {}, {}];
     return `<div class="npag bg-${i % 3}" id="nicho-${slug(n.nome)}">
       <div class="wrap">
         <div class="npag-cab">
-          <span class="pagina">página ${String(i + 1).padStart(2, '0')}</span>
-          <h3>${esc(n.nome)}</h3>
+          <span class="pagina">${t('pagina')} ${String(i + 1).padStart(2, '0')}</span>
+          <h3>${esc(n.rotulo)}</h3>
           <span class="cur ncount"></span>
           <div class="setas">
-            <button class="seta ant" aria-label="Vídeos anteriores de ${esc(n.nome)}">←</button>
-            <button class="seta prox" aria-label="Próximos vídeos de ${esc(n.nome)}">→</button>
+            <button class="seta ant" aria-label="${esc(t('anteriores') + n.rotulo)}">←</button>
+            <button class="seta prox" aria-label="${esc(t('proximos') + n.rotulo)}">→</button>
           </div>
         </div>
         <p class="aviso" hidden>mínimo 3 vídeos: com menos, tire o nicho</p>
         <div class="trilho">
           ${lista.map((v, j) => `<figure class="polaroid">
-            ${vbox(v.video, {titulo: v.titulo || `${n.nome} ${j + 1}`, dica: `Vídeo vertical de ${n.nome}`, caminho: `midia/nichos/${n.nome}/${j + 1}.mp4`})}
+            ${vbox(v.video, {titulo: v.titulo ? `${n.nome} ${v.titulo} ${j + 1}` : `${n.nome} ${j + 1}`,
+              dica: `Vídeo vertical de ${n.nome}`, caminho: `midia/nichos/${slug(n.nome)}/${j + 1}.mp4`})}
             <figcaption>${v.titulo ? esc(v.titulo) : lacunaTxt('legenda curta')}</figcaption>
           </figure>`).join('')}
         </div>
@@ -669,7 +806,7 @@ function montar() {
     else if (e.print) corpo = `<img class="depo-print" src="${esc(e.print)}" alt="Print do depoimento de ${esc(e.marca || 'marca')}">`;
     else corpo = `<div class="depo-vazio">${lacunaMidia('💬', 'cole aqui a frase ou o print real da marca', `DADOS.elogios · depoimento ${i + 1}`)}</div>`;
     const temAlgo = e.texto || e.print;
-    return `<div class="depo-slide" role="group" aria-label="Depoimento ${i + 1} de ${elogios.length}">${corpo}
+    return `<div class="depo-slide" role="group" aria-label="${t('depo')} ${i + 1} ${t('de')} ${elogios.length}">${corpo}
       ${temAlgo ? `<p class="cur depo-marca">${txt(e.marca, 'nome da marca')}</p><p class="depo-det">${txt(e.detalhe, 'contexto: produto e formato')}</p>` : ''}</div>`;
   }).join('');
   const faixaV = $('#faixaVinho');
@@ -692,30 +829,31 @@ function montar() {
   if (D.formspree) {
     $('#formArea').innerHTML = `
       <form class="form" id="form">
-        <p class="etq">orçamento sem compromisso</p>
-        <h3>Me conta do seu produto</h3>
+        <p class="etq">${t('formEtq')}</p>
+        <h3>${t('formTit')}</h3>
         <div class="campos">
-          <label>Seu nome<input name="nome" required autocomplete="name"></label>
-          <label>Empresa<input name="empresa" required autocomplete="organization"></label>
-          <label class="cheio">Produto<input name="produto" required placeholder="o que você quer divulgar"></label>
-          <label>Prazo<input name="prazo" required placeholder="ex.: até dia 20"></label>
-          <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" required autocomplete="tel"></label>
+          <label>${t('fNome')}<input name="nome" required autocomplete="name"></label>
+          <label>${t('fEmpresa')}<input name="empresa" required autocomplete="organization"></label>
+          <label class="cheio">${t('fProduto')}<input name="produto" required placeholder="${esc(t('phProduto'))}"></label>
+          <label>${t('fPrazo')}<input name="prazo" required placeholder="${esc(t('phPrazo'))}"></label>
+          <label>${t('fZap')}<input name="whatsapp" type="tel" inputmode="tel" required autocomplete="tel"></label>
         </div>
+        <input type="hidden" name="idioma" value="${IDIOMA}">
         <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-limao" type="submit">Pedir orçamento</button>
-        <div class="form-erro" hidden role="alert">Não consegui enviar agora. Me chama direto por aqui:<br>
+        <button class="btn btn-limao" type="submit">${t('enviar')}</button>
+        <div class="form-erro" hidden role="alert">${t('erro')}<br>
           ${ct ? `<a class="btn btn-limao" href="${esc(ct.href)}" target="_blank" rel="noopener">${ct.icone}${ct.rotulo}</a>` : ''}</div>
       </form>`;
     const form = $('#form'), botao = $('button[type=submit]', form), erro = $('.form-erro', form);
     form.addEventListener('submit', async ev => {
       ev.preventDefault();
-      botao.disabled = true; botao.textContent = 'Enviando…'; erro.hidden = true;
+      botao.disabled = true; botao.textContent = t('enviando'); erro.hidden = true;
       try {
         const r = await fetch(D.formspree, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
         if (!r.ok) throw new Error(r.status);
-        form.outerHTML = '<div class="form-ok" role="status">Recebi! Te chamo em breve.</div>';
+        form.outerHTML = `<div class="form-ok" role="status">${t('ok')}</div>`;
       } catch (e) {
-        erro.hidden = false; botao.disabled = false; botao.textContent = 'Tentar de novo';
+        erro.hidden = false; botao.disabled = false; botao.textContent = t('deNovo');
       }
     });
   } else {
@@ -742,14 +880,14 @@ function ligar() {
 
   /* contagem de vídeos de cada nicho (só conta os que existem de verdade) */
   $$('.npag').forEach(pag => {
-    const total = $$('.vbox[data-src]', pag).length;
+    const total = $$('.vbox[data-src], .vbox[data-yt]', pag).length;
     let ok = 0, falhas = 0;
     const atualiza = () => {
-      $('.ncount', pag).textContent = `${ok} ${ok === 1 ? 'vídeo' : 'vídeos'}`;
+      $('.ncount', pag).textContent = `${ok} ${ok === 1 ? t('video1') : t('videos')}`;
       $('.aviso', pag).hidden = ok >= 3;
     };
     pag.addEventListener('midia', e => { e.detail.ok ? ok++ : falhas++; if (ok + falhas === total) atualiza(); });
-    if (total === 0) atualiza(); else $('.ncount', pag).textContent = `${total} vídeos`;
+    if (total === 0) atualiza(); else $('.ncount', pag).textContent = `${total} ${t('videos')}`;
   });
 
   /* vídeos */
@@ -778,13 +916,28 @@ function ligar() {
     }
   });
 
-  /* só o primeiro destaque toca sozinho, quando aparece na tela */
-  const primeiro = $('.vbox[data-primeiro] video');
-  if (primeiro && !reduz && 'IntersectionObserver' in window) {
+  /* capa em alta (midia/capas/CODIGO.jpg); se não existir, usa a capa pequena do YouTube */
+  $$('.yt-capa[data-reserva]').forEach(img => {
+    const reserva = () => { if (img.src !== img.dataset.reserva) img.src = img.dataset.reserva; };
+    img.addEventListener('error', reserva);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') reserva();
+  });
+
+  /* vídeos do YouTube: mostram a capa e abrem no player grande */
+  $$('.vbox[data-yt]').forEach(box => {
+    const abrir = () => abrirPlayer('', box.dataset.titulo, box.dataset.yt);
+    box.addEventListener('click', abrir);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    box.dispatchEvent(new CustomEvent('midia', {bubbles: true, detail: {ok: true}}));
+  });
+
+  /* só o primeiro destaque toca sozinho, sem som, quando aparece na tela */
+  const caixaPrimeiro = $('.vbox[data-primeiro]');
+  if (caixaPrimeiro && !reduz && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && !document.body.classList.contains('travado')) primeiro.play().catch(() => {});
-      else primeiro.pause();
-    }), {threshold: .4}).observe(primeiro);
+      const aberto = document.body.classList.contains('travado');
+      if (e.isIntersecting && !aberto) tocarPrimeiro(true); else tocarPrimeiro(false);
+    }), {threshold: .4}).observe(caixaPrimeiro);
   }
 
   /* carrosséis dos nichos: setas + arrastar */
@@ -818,7 +971,9 @@ function ligar() {
   /* link com ?c=nicho abre direto na página do nicho */
   const c = new URLSearchParams(location.search).get('c');
   if (c) {
-    const alvo = document.getElementById('nicho-' + slug(c));
+    /* aceita o nome em português (?c=beleza) ou em inglês (?c=beauty) */
+    const emIngles = Object.entries((DADOS.ingles || {}).nichos || {}).find(([, en]) => slug(en) === slug(c));
+    const alvo = document.getElementById('nicho-' + slug(emIngles ? emIngles[0] : c));
     if (alvo) setTimeout(() => alvo.scrollIntoView({behavior: reduz ? 'auto' : 'smooth', block: 'start'}), 250);
   }
 }
@@ -855,34 +1010,76 @@ function carrossel(trilho, ant, prox) {
   trilho.addEventListener('dragstart', e => e.preventDefault());
 }
 
+/* toca ou pausa o primeiro destaque (arquivo .mp4 ou YouTube) */
+function tocarPrimeiro(tocar) {
+  const box = $('.vbox[data-primeiro]');
+  if (!box || reduz) return;
+  const v = $('video', box);
+  if (v) { tocar ? v.play().catch(() => {}) : v.pause(); return; }
+  if (!box.dataset.yt) return;
+  let f = $('iframe', box);
+  if (tocar && !f) {
+    const id = box.dataset.yt;
+    f = document.createElement('iframe');
+    f.src = ytEmbed(id, `autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&enablejsapi=1`);
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.title = box.dataset.titulo || 'vídeo';
+    f.tabIndex = -1;
+    box.insertBefore(f, $('.play', box));
+    box.classList.add('tocando');
+    return;
+  }
+  if (f) {
+    f.contentWindow.postMessage(JSON.stringify({event: 'command', func: tocar ? 'playVideo' : 'pauseVideo', args: []}), '*');
+    box.classList.toggle('tocando', tocar);
+  }
+}
+
 let focoAntes = null;
-function abrirPlayer(src, titulo) {
-  const v = $('#playerVideo');
+function abrirPlayer(src, titulo, yt) {
+  const v = $('#playerVideo'), link = $('#playerLink');
   focoAntes = document.activeElement;
   $$('.vbox video').forEach(x => x.pause());
-  v.src = src; v.muted = false;
+  tocarPrimeiro(false);
+  if (yt) {
+    v.hidden = true;
+    const f = document.createElement('iframe');
+    f.id = 'playerYT';
+    f.src = ytEmbed(yt, 'autoplay=1');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.title = titulo || 'vídeo';
+    v.after(f);
+    link.href = `https://www.youtube.com/shorts/${yt}`;
+    link.textContent = t('noYouTube');
+    link.hidden = false;
+  } else {
+    v.src = src; v.muted = false;
+    v.play().catch(() => {});
+  }
   $('#player').hidden = false;
   document.body.classList.add('travado');
-  v.play().catch(() => {});
   $('#playerFechar').focus();
   /* métrica: qual vídeo foi aberto (nunca quebra a página) */
   try {
     if (window.umami && typeof window.umami.track === 'function') {
-      const nome = (titulo || src.split('/').pop().replace(/\.mp4$/i, ''));
+      const nome = (titulo || yt || src.split('/').pop().replace(/\.mp4$/i, ''));
       window.umami.track(slug('video-' + nome));
     }
   } catch (e) {}
 }
 function fecharPlayer() {
-  const v = $('#playerVideo');
-  v.pause(); v.removeAttribute('src'); v.load();
+  const v = $('#playerVideo'), f = $('#playerYT');
+  v.pause(); v.removeAttribute('src'); v.load(); v.hidden = false;
+  if (f) f.remove();
+  $('#playerLink').hidden = true;
   $('#player').hidden = true;
   document.body.classList.remove('travado');
   if (focoAntes) focoAntes.focus({preventScroll: true});
-  const p = $('.vbox[data-primeiro] video');
-  if (p && !reduz) {
+  const p = $('.vbox[data-primeiro]');
+  if (p) {
     const r = p.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) p.play().catch(() => {});
+    if (r.top < innerHeight && r.bottom > 0) tocarPrimeiro(true);
   }
 }
 
@@ -920,7 +1117,7 @@ const DADOS = {
   umami: "",
 
   // Seus nichos numa frase só (aparece na capa e na ficha)
-  nichosResumo: "beleza, comida, fitness e tech",
+  nichosResumo: "aplicativos, eletrônicos, gastronomia, autocuidado e fashion",
 
   // Frase do que você faz pela marca (capa e prévia do WhatsApp)
   frase: "Cada vídeo é um motivo a mais pro cliente confiar em você",
@@ -939,7 +1136,7 @@ const DADOS = {
   // Texto do Sobre mim, em primeira pessoa. Cada item é um parágrafo curto.
   // O segundo está vazio: conte sua rotina e por que as marcas dos seus nichos combinam com você.
   sobreTexto: [
-    "Oi! Eu sou a Livia, moro em Curitiba e crio vídeos UGC de beleza, comida, fitness e tech.",
+    "Oi! Eu sou a Livia, moro em Curitiba e crio vídeos UGC de aplicativos e plataformas, eletrônicos, gastronomia e lugares, autocuidado e fashion.",
     ""
   ],
 
@@ -955,44 +1152,48 @@ const DADOS = {
 
   // Seus 3 MELHORES vídeos (não os mais recentes). O primeiro é o mais forte:
   // fica no centro, maior, e toca sozinho sem som.
-  //   titulo: nome curto · nicho · formato: ADS, review, unboxing, tutorial ou nativo
-  //   video: arquivo .mp4 (link de Reels/TikTok/Drive NÃO funciona)
-  //   capa: imagem opcional antes de tocar (vazio = usa o próprio vídeo)
+  //   titulo: nome curto (vazio = sem título) · nicho · formato: ADS, orgânico, review...
+  //   video: link do YouTube (Shorts ou normal) OU arquivo .mp4 da pasta midia.
+  //          Link de Reels/TikTok/Drive NÃO toca na página.
+  //   capa: imagem opcional antes de tocar. Vazio = usa midia/capas/CODIGO.jpg (a capa em
+  //         alta que fica salva no site; CODIGO são as 11 letras do fim do link do YouTube).
+  //         Se essa imagem não existir, usa a capa pequena do próprio YouTube.
   //   res: resultado real, ex.: "116 vendas". Vazio = sem selo
   destaques: [
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/3.mp4", capa: "", res: "" }
+    { titulo: "", nicho: "Tech",            formato: "Orgânico", video: "https://youtube.com/shorts/V9A4Qn3M5D8", capa: "", res: "" },
+    { titulo: "", nicho: "Tech/Eletrônico", formato: "Orgânico", video: "https://youtube.com/shorts/wfK36-i1_us", capa: "", res: "" },
+    { titulo: "", nicho: "Gastronomia",     formato: "ADS",      video: "https://youtube.com/shorts/iR4TxTRDt5c", capa: "", res: "" }
   ],
 
-  // Uma página por nicho. "nome" é igual ao nome da pasta em midia/nichos.
+  // Uma página por nicho. "video" é o link do YouTube ou um .mp4
+  // (a pasta de cada nicho fica em midia/nichos/, ex.: midia/nichos/gastronomia-lugares).
   // Coloque quantos vídeos quiser (ideal 4 ou mais, mínimo 3).
   // "titulo" vira a legenda da polaroid. O link pra mandar nas plataformas é
-  // o endereço do site + ?c=nome-do-nicho  (ex.: .../?c=beleza)
+  // o endereço do site + ?c=pasta-do-nicho  (ex.: .../?c=eletronicos)
   nichos: [
-    { nome: "beleza", videos: [
-      { titulo: "", video: "midia/nichos/beleza/1.mp4" },
-      { titulo: "", video: "midia/nichos/beleza/2.mp4" },
-      { titulo: "", video: "midia/nichos/beleza/3.mp4" },
-      { titulo: "", video: "midia/nichos/beleza/4.mp4" }
+    { nome: "Aplicativos & Plataformas", videos: [
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/V9A4Qn3M5D8" },
+      { titulo: "Storytelling", video: "https://youtube.com/shorts/UR2mVaFs5H8" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/KlcEFw8Snzg" }
     ]},
-    { nome: "comida", videos: [
-      { titulo: "", video: "midia/nichos/comida/1.mp4" },
-      { titulo: "", video: "midia/nichos/comida/2.mp4" },
-      { titulo: "", video: "midia/nichos/comida/3.mp4" },
-      { titulo: "", video: "midia/nichos/comida/4.mp4" }
+    { nome: "Eletrônicos", videos: [
+      { titulo: "Product Demo", video: "https://youtube.com/shorts/uBbIXyg55hE" },
+      { titulo: "ADS",          video: "https://youtube.com/shorts/DtW76FxHUJs" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/wfK36-i1_us" }
     ]},
-    { nome: "fitness", videos: [
-      { titulo: "", video: "midia/nichos/fitness/1.mp4" },
-      { titulo: "", video: "midia/nichos/fitness/2.mp4" },
-      { titulo: "", video: "midia/nichos/fitness/3.mp4" },
-      { titulo: "", video: "midia/nichos/fitness/4.mp4" }
+    { nome: "Gastronomia & Lugares", videos: [
+      { titulo: "ADS",          video: "https://youtube.com/shorts/mTBw9pZ5C9U" },
+      { titulo: "Storytelling", video: "https://youtube.com/shorts/MCCULzZfUiU" },
+      { titulo: "ADS",          video: "https://youtube.com/shorts/iR4TxTRDt5c" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/uE_srDHTfm0" }
     ]},
-    { nome: "tech", videos: [
-      { titulo: "", video: "midia/nichos/tech/1.mp4" },
-      { titulo: "", video: "midia/nichos/tech/2.mp4" },
-      { titulo: "", video: "midia/nichos/tech/3.mp4" },
-      { titulo: "", video: "midia/nichos/tech/4.mp4" }
+    { nome: "Autocuidado & Fashion", videos: [
+      { titulo: "Storytelling", video: "https://youtube.com/shorts/OC4e6_gN9Yw" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/5uGu6G1Tjxo" },
+      { titulo: "Product Demo", video: "https://youtube.com/shorts/f-fIrfRD2f0" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/N78QlsYNkq8" },
+      { titulo: "Product Demo", video: "https://youtube.com/shorts/pvpkYkv7M2w" },
+      { titulo: "Orgânico",     video: "https://youtube.com/shorts/FBDbu2G3-nk" }
     ]}
   ],
 
@@ -1015,7 +1216,64 @@ const DADOS = {
     { pergunta: "Por quanto tempo?",            resposta: "", dica: "ex.: 3 meses de uso, renovável" },
     { pergunta: "Tem exclusividade?",           resposta: "", dica: "ex.: sob consulta, por segmento e período" },
     { pergunta: "Qual o prazo?",                resposta: "", dica: "ex.: até 5 dias úteis após aprovar o roteiro" }
-  ]
+  ],
+
+  // ===== VERSÃO EM INGLÊS (botão PT | EN no topo) =====
+  // Os textos da página (menu, botões, títulos, formulário) já estão traduzidos.
+  // Aqui ficam só os SEUS textos em inglês. Se um campo ficar vazio (""),
+  // a página mostra a versão em português no lugar.
+  // Os depoimentos das marcas não são traduzidos: aparecem como a marca escreveu.
+  // Link pra mandar pra marcas de fora: o endereço do site + ?lang=en
+  ingles: {
+    frase: "Every video is one more reason for customers to trust you",
+    nichosResumo: "apps, electronics, food, self-care and fashion",
+
+    // mesma ordem dos parágrafos do sobreTexto
+    sobreTexto: [
+      "Hi! I'm Livia, a UGC creator based in Curitiba, Brazil, making videos for apps and platforms, electronics, food and places, self-care and fashion brands.",
+      ""
+    ],
+
+    // mesma ordem dos diferenciais
+    diferenciais: [
+      "I study the pain points of the brand's customers before planning the video.",
+      "My own script, approved by the brand before filming.",
+      "Ad-ready editing, with a strong hook and clean audio."
+    ],
+
+    formatos: ["UGC for ADS", "Unboxing", "Review", "Tutorial", "Native"],
+
+    // só o rótulo dos 3 números (o número em si vem de provas, lá em cima)
+    provas: [
+      { rotulo: "videos created" },
+      { rotulo: "brands served" },
+      { rotulo: "delivery time" }
+    ],
+
+    // nome de cada nicho em inglês (à esquerda, o nome em português)
+    nichos: {
+      "Aplicativos & Plataformas": "Apps & Platforms",
+      "Eletrônicos": "Electronics",
+      "Gastronomia & Lugares": "Food & Places",
+      "Autocuidado & Fashion": "Self-care & Fashion"
+    },
+
+    // palavras das legendas e etiquetas dos vídeos (nicho, formato, legenda)
+    palavras: {
+      "Orgânico": "Organic",
+      "Eletrônico": "Electronics",
+      "Tech/Eletrônico": "Tech/Electronics",
+      "Gastronomia": "Food"
+    },
+
+    // mesma ordem das duvidas
+    duvidas: [
+      { pergunta: "Where can I use the content?", resposta: "" },
+      { pergunta: "For how long?",                resposta: "" },
+      { pergunta: "Is there exclusivity?",        resposta: "" },
+      { pergunta: "What's the turnaround?",       resposta: "" }
+    ]
+  }
 };
 </script>
 </body>
