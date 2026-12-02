@@ -248,8 +248,9 @@ section,.npag{scroll-margin-top:72px}
 .canvas-vitrine .dest-cab{margin-bottom:40px}
 .canvas-vitrine .dest-cab .cur{font-size:clamp(52px,6vw,72px);color:var(--vinho);padding-top:.2em}
 .canvas-leg{font-size:16px;margin-top:6px}
-.canvas-videos{grid-template-columns:repeat(4,1fr);max-width:none;align-items:start;gap:28px}
-.canvas-videos .dcard{order:0}
+.canvas-vitrine .setas{justify-content:center;margin:20px 0 0}
+.canvas-videos{align-items:start;padding-top:34px;padding-bottom:24px;scroll-padding-inline:8px}
+.canvas-videos .dcard{scroll-snap-align:start;order:0}
 .dcard h4{font:400 24px/1.1 var(--serif);margin:14px 0 0}
 .canvas-cta{margin-top:80px;background:var(--rosa);border:var(--linha);box-shadow:8px 8px 0 var(--tinta);padding:44px 32px;text-align:center}
 .canvas-cta .cur{font-size:clamp(52px,6vw,76px);color:var(--vinho);padding-top:.2em}
@@ -344,7 +345,6 @@ section,.npag{scroll-margin-top:72px}
   .contato-grid,.contato-grid.sem-form{grid-template-columns:1fr}
   .contato-grid.sem-form .duvidas{grid-template-columns:1fr 1fr}
   .canvas-grid2{grid-template-columns:1fr}
-  .canvas-videos{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
   .dest-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px 24px 20px;margin:0 -24px;scrollbar-width:none}
@@ -521,45 +521,49 @@ section,.npag{scroll-margin-top:72px}
   <section id="canvas" class="canvas" aria-labelledby="canvasTit">
     <div class="wrap">
       <div class="canvas-cab">
-        <p class="etq canvas-etq" data-t="cvEtq">canvas ugc mensal ✦</p>
-        <h2 id="canvasTit" data-t="cvTit">um perfil só da sua marca, alimentado todo mês</h2>
-        <p class="canvas-sub" data-t="cvSub">eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.</p>
+        <p class="etq canvas-etq" data-t="cvEtq">UGC Mensal | Canvas UGC</p>
+        <h2 id="canvasTit" data-t="cvTit">Um perfil só da sua marca, alimentado todo mês</h2>
+        <p class="canvas-sub" data-t="cvSub">Eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.</p>
       </div>
 
       <div class="canvas-grid2">
         <div class="canvas-bloco">
-          <h3 data-t="cvOqueTit">o que é canvas ugc</h3>
-          <p data-t="cvOque">você escolhe a rede e a identidade do perfil. eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.</p>
+          <h3 data-t="cvOqueTit">O que é Canvas UGC</h3>
+          <p data-t="cvOque">Você escolhe a rede e a identidade do perfil. Eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.</p>
         </div>
         <div class="canvas-bloco">
-          <h3 data-t="cvComoTit">como funciona</h3>
+          <h3 data-t="cvComoTit">Como funciona</h3>
           <ol class="passos">
-            <li data-t="cvP1">você me envia o briefing, os roteiros e a rede desejada</li>
-            <li data-t="cvP2">eu crio o perfil e adapto a estrutura à identidade da marca</li>
-            <li data-t="cvP3">aqueço a conta e mantenho o engajamento</li>
-            <li data-t="cvP4">publico na constância que você precisar, de 5 a 14+ vídeos por semana</li>
+            <li data-t="cvP1">Você me envia o briefing, os roteiros e a rede desejada</li>
+            <li data-t="cvP2">Eu crio o perfil e adapto a estrutura à identidade da marca</li>
+            <li data-t="cvP3">Aqueço a conta e mantenho o engajamento</li>
+            <li data-t="cvP4">Publico na constância que você precisar, de 5 a 14+ vídeos por semana</li>
           </ol>
         </div>
       </div>
 
       <ul class="duvidas canvas-difs">
-        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🎬</span><p data-t="cvD1">alto volume: já entreguei 60 vídeos em um único mês</p></li>
-        <li class="duvida"><span class="cv-emoji" aria-hidden="true">📋</span><p data-t="cvD2">briefing e roteiro seguidos à risca, com a cara da sua marca</p></li>
-        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🔥</span><p data-t="cvD3">aquecimento e engajamento de conta feitos por quem entende o jogo</p></li>
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🎬</span><p data-t="cvD1">Alto volume: já entreguei 60 vídeos em um único mês</p></li>
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">📋</span><p data-t="cvD2">Briefing e roteiro seguidos à risca, com a cara da sua marca</p></li>
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🔥</span><p data-t="cvD3">Aquecimento e engajamento de conta feitos por quem entende o jogo</p></li>
       </ul>
 
       <div class="canvas-vitrine">
         <div class="dest-cab">
-          <h3 class="cur" data-t="cvVitTit">canvas ugc em ação</h3>
-          <p class="canvas-leg" data-t="cvVitLeg">vídeos que produzi para contas dedicadas de marcas</p>
+          <h3 class="cur" data-t="cvVitTit">Canvas UGC em ação</h3>
+          <p class="canvas-leg" data-t="cvVitLeg">Vídeos que produzi para contas dedicadas de marcas</p>
+          <div class="setas">
+            <button class="seta ant" id="canvasAnt" aria-label="Vídeos anteriores de Canvas UGC">←</button>
+            <button class="seta prox" id="canvasProx" aria-label="Próximos vídeos de Canvas UGC">→</button>
+          </div>
         </div>
-        <div class="dest-grid canvas-videos" id="canvasVideos"></div>
+        <div class="trilho canvas-videos" id="canvasVideos"></div>
       </div>
 
       <div class="canvas-cta">
-        <h3 class="cur" data-t="cvCtaTit">tem uma campanha de canvas ugc?</h3>
-        <p data-t="cvCtaTxt">me manda o briefing da campanha e eu respondo com como posso te ajudar.</p>
-        <a class="btn btn-limao" id="canvasBtn" href="mailto:contato@liviabaungartner.com.br?subject=Campanha%20de%20Canvas%20UGC"><span data-t="cvBtn">enviar minha campanha ✦</span></a>
+        <h3 class="cur" data-t="cvCtaTit">Tem uma campanha de Canvas UGC?</h3>
+        <p data-t="cvCtaTxt">Me manda o briefing da campanha e eu respondo com como posso te ajudar.</p>
+        <a class="btn btn-limao" id="canvasBtn" href="mailto:contato@liviabaungartner.com.br?subject=Campanha%20de%20Canvas%20UGC"><span data-t="cvBtn">Enviar minha campanha ✦</span></a>
         <p class="canvas-email"><a id="canvasEmail" href="mailto:contato@liviabaungartner.com.br">contato@liviabaungartner.com.br</a></p>
       </div>
     </div>
@@ -664,24 +668,24 @@ const TEXTOS = {
     enviar: 'Pedir orçamento', enviando: 'Enviando…', deNovo: 'Tentar de novo',
     erro: 'Não consegui enviar agora. Me chama direto por aqui:', ok: 'Recebi! Te chamo em breve.',
     menuCanvas: 'Canvas UGC',
-    cvEtq: 'canvas ugc mensal ✦',
-    cvTit: 'um perfil só da sua marca, alimentado todo mês',
-    cvSub: 'eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.',
-    cvOqueTit: 'o que é canvas ugc',
-    cvOque: 'você escolhe a rede e a identidade do perfil. eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.',
-    cvComoTit: 'como funciona',
-    cvP1: 'você me envia o briefing, os roteiros e a rede desejada',
-    cvP2: 'eu crio o perfil e adapto a estrutura à identidade da marca',
-    cvP3: 'aqueço a conta e mantenho o engajamento',
-    cvP4: 'publico na constância que você precisar, de 5 a 14+ vídeos por semana',
-    cvD1: 'alto volume: já entreguei 60 vídeos em um único mês',
-    cvD2: 'briefing e roteiro seguidos à risca, com a cara da sua marca',
-    cvD3: 'aquecimento e engajamento de conta feitos por quem entende o jogo',
-    cvVitTit: 'canvas ugc em ação',
-    cvVitLeg: 'vídeos que produzi para contas dedicadas de marcas',
-    cvCtaTit: 'tem uma campanha de canvas ugc?',
-    cvCtaTxt: 'me manda o briefing da campanha e eu respondo com como posso te ajudar.',
-    cvBtn: 'enviar minha campanha ✦',
+    cvEtq: 'UGC Mensal | Canvas UGC',
+    cvTit: 'Um perfil só da sua marca, alimentado todo mês',
+    cvSub: 'Eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.',
+    cvOqueTit: 'O que é Canvas UGC',
+    cvOque: 'Você escolhe a rede e a identidade do perfil. Eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.',
+    cvComoTit: 'Como funciona',
+    cvP1: 'Você me envia o briefing, os roteiros e a rede desejada',
+    cvP2: 'Eu crio o perfil e adapto a estrutura à identidade da marca',
+    cvP3: 'Aqueço a conta e mantenho o engajamento',
+    cvP4: 'Publico na constância que você precisar, de 5 a 14+ vídeos por semana',
+    cvD1: 'Alto volume: já entreguei 60 vídeos em um único mês',
+    cvD2: 'Briefing e roteiro seguidos à risca, com a cara da sua marca',
+    cvD3: 'Aquecimento e engajamento de conta feitos por quem entende o jogo',
+    cvVitTit: 'Canvas UGC em ação',
+    cvVitLeg: 'Vídeos que produzi para contas dedicadas de marcas',
+    cvCtaTit: 'Tem uma campanha de Canvas UGC?',
+    cvCtaTxt: 'Me manda o briefing da campanha e eu respondo com como posso te ajudar.',
+    cvBtn: 'Enviar minha campanha ✦',
     cvBtnAria: 'enviar minha campanha de Canvas UGC por e-mail',
     cvAssunto: 'Campanha de Canvas UGC',
     cvCorpo: n => `Oi, ${n}! Quero falar sobre uma campanha de Canvas UGC.\n\nNome da marca:\nRede social desejada:\nConstância de vídeos por semana:\nLink do briefing:\nPrazo:\n`
@@ -710,24 +714,24 @@ const TEXTOS = {
     enviar: 'Request a quote', enviando: 'Sending…', deNovo: 'Try again',
     erro: 'I couldn’t send it right now. Reach me here instead:', ok: 'Got it! I’ll get back to you soon.',
     menuCanvas: 'Canvas UGC',
-    cvEtq: 'monthly canvas ugc ✦',
-    cvTit: 'a profile just for your brand, fed every month',
-    cvSub: 'i create and manage an account dedicated to your brand: structure, warm-up, consistency and videos made to grab attention and convert.',
-    cvOqueTit: 'what is canvas ugc',
-    cvOque: 'you choose the platform and the profile’s identity. i open the account, set up the structure to your brand’s standards and post the videos based on your briefs and scripts.',
-    cvComoTit: 'how it works',
-    cvP1: 'you send me the brief, the scripts and the platform you want',
-    cvP2: 'i create the profile and adapt the structure to the brand’s identity',
-    cvP3: 'i warm up the account and keep the engagement going',
-    cvP4: 'i post as often as you need, from 5 to 14+ videos a week',
-    cvD1: 'high volume: i’ve delivered 60 videos in a single month',
-    cvD2: 'briefs and scripts followed to the letter, true to your brand',
-    cvD3: 'account warm-up and engagement handled by someone who knows the game',
-    cvVitTit: 'canvas ugc in action',
-    cvVitLeg: 'videos i produced for brands’ dedicated accounts',
-    cvCtaTit: 'got a canvas ugc campaign?',
-    cvCtaTxt: 'send me the campaign brief and i’ll reply with how i can help.',
-    cvBtn: 'send my campaign ✦',
+    cvEtq: 'Monthly UGC | Canvas UGC',
+    cvTit: 'A profile just for your brand, fed every month',
+    cvSub: 'I create and manage an account dedicated to your brand: structure, warm-up, consistency and videos made to grab attention and convert.',
+    cvOqueTit: 'What is Canvas UGC',
+    cvOque: 'You choose the platform and the profile’s identity. I open the account, set up the structure to your brand’s standards and post the videos based on your briefs and scripts.',
+    cvComoTit: 'How it works',
+    cvP1: 'You send me the brief, the scripts and the platform you want',
+    cvP2: 'I create the profile and adapt the structure to the brand’s identity',
+    cvP3: 'I warm up the account and keep the engagement going',
+    cvP4: 'I post as often as you need, from 5 to 14+ videos a week',
+    cvD1: 'High volume: I’ve delivered 60 videos in a single month',
+    cvD2: 'Briefs and scripts followed to the letter, true to your brand',
+    cvD3: 'Account warm-up and engagement handled by someone who knows the game',
+    cvVitTit: 'Canvas UGC in action',
+    cvVitLeg: 'Videos I produced for brands’ dedicated accounts',
+    cvCtaTit: 'Got a Canvas UGC campaign?',
+    cvCtaTxt: 'Send me the campaign brief and I’ll reply with how I can help.',
+    cvBtn: 'Send my campaign ✦',
     cvBtnAria: 'send my Canvas UGC campaign by email',
     cvAssunto: 'Canvas UGC campaign',
     cvCorpo: n => `Hi, ${n}! I'd like to talk about a Canvas UGC campaign.\n\nBrand name:\nSocial platform:\nVideos per week:\nBrief link:\nDeadline:\n`
@@ -844,6 +848,8 @@ function montarCanvas(D) {
         dica: 'Vídeo de Canvas UGC: coloque o arquivo em', caminho: v.video || `midia/canvas-${i + 1}.mp4`})}
       ${v.titulo ? `<h4>${esc(v.titulo)}</h4>` : ''}
     </article>`).join('');
+  $('#canvasAnt').setAttribute('aria-label', t('anteriores') + 'Canvas UGC');
+  $('#canvasProx').setAttribute('aria-label', t('proximos') + 'Canvas UGC');
   const email = D.email || 'contato@liviabaungartner.com.br';
   const primeiroNome = (D.nome || '').trim().split(/\s+/)[0] || '';
   const btn = $('#canvasBtn');
@@ -1101,6 +1107,7 @@ function ligar() {
 
   /* carrosséis dos nichos: setas + arrastar */
   $$('.npag').forEach(pag => carrossel($('.trilho', pag), $('.ant', pag), $('.prox', pag)));
+  if ($('#canvasVideos')) carrossel($('#canvasVideos'), $('#canvasAnt'), $('#canvasProx'));
 
   /* carrossel de depoimentos (só se a seção estiver na página) */
   const trilhoD = $('#depoTrilho');
@@ -1368,14 +1375,18 @@ const DADOS = {
   ],
 
   // ===== CANVAS UGC MENSAL: vitrine "canvas ugc em ação" =====
-  // 4 vídeos verticais. Pode ser arquivo .mp4 (na pasta midia) ou link do YouTube.
-  // Enquanto o arquivo não existir, o lugar aparece listrado com o caminho esperado.
+  // Vídeos verticais num carrossel com setas (pode ter quantos quiser).
+  // Pode ser link do YouTube ou arquivo .mp4 na pasta midia (ex.: "midia/canvas-9.mp4").
   //   titulo: opcional (aparece embaixo do vídeo) · capa: imagem opcional antes de tocar
   canvasVideos: [
-    { titulo: "", video: "midia/canvas-1.mp4", capa: "" }, // TODO: troque pelo seu 1º vídeo de Canvas UGC
-    { titulo: "", video: "midia/canvas-2.mp4", capa: "" }, // TODO: troque pelo seu 2º vídeo de Canvas UGC
-    { titulo: "", video: "midia/canvas-3.mp4", capa: "" }, // TODO: troque pelo seu 3º vídeo de Canvas UGC
-    { titulo: "", video: "midia/canvas-4.mp4", capa: "" }  // TODO: troque pelo seu 4º vídeo de Canvas UGC
+    { titulo: "", video: "https://youtube.com/shorts/ABmY95IWbwo" },
+    { titulo: "", video: "https://youtube.com/shorts/U6eTHMOhkaM" },
+    { titulo: "", video: "https://youtube.com/shorts/hC77yv8M2-w" },
+    { titulo: "", video: "https://youtube.com/shorts/-qGN9CI67To" },
+    { titulo: "", video: "https://youtube.com/shorts/5t85EcPz38o" },
+    { titulo: "", video: "https://youtube.com/shorts/WuEBGrhhN78" },
+    { titulo: "", video: "https://youtube.com/shorts/SRSBsVTDu04" },
+    { titulo: "", video: "https://youtube.com/shorts/ffJpM1yxtdg" }
   ],
 
   // Marcas e depoimentos: o layout está guardado. true = mostra de novo a faixa de
