@@ -15,14 +15,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Allura&display=swap" rel="stylesheet">
 
 <style>
 :root{
   --creme:#FFFCF4; --vinho:#5E1A2F; --rosa:#FBC8EE; --lavanda:#B9C9F2;
   --limao:#DDF06A; --coral:#F26B4A; --tinta:#2B1219; --cinza:#E9E6E1;
   --serif:"Instrument Serif", Georgia, serif;
-  --cursiva:"Mrs Saint Delafield", "Brush Script MT", cursive;
+  --cursiva:"Allura", "Brush Script MT", cursive;
   --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --linha:1.5px solid var(--tinta);
 }
@@ -184,6 +184,7 @@ section,.npag{scroll-margin-top:72px}
 .dcard-limao .vbox{border-radius:4px}
 .dcard-rosa .vbox{border-radius:10px}
 .dcard h3{font-size:26px;margin:14px 0 10px}
+.dcard > .tags{margin-top:18px;gap:10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{border:var(--linha);background:rgba(255,255,255,.55);padding:3px 10px;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.12em}
 .res{position:absolute;z-index:5;top:30px;right:28px;background:var(--coral);border:var(--linha);padding:6px 12px;font:700 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.08em;transform:rotate(4deg)}
@@ -257,6 +258,20 @@ section,.npag{scroll-margin-top:72px}
 .canvas-cta p{font-size:17px;max-width:560px;margin:10px auto 26px}
 .canvas-cta .canvas-email{margin:16px auto 0;font-size:15px}
 .canvas-email a{font-weight:700;text-underline-offset:3px}
+
+/* ---------- processo de trabalho ---------- */
+.processo{border-top:var(--linha);padding:90px 0 100px}
+.processo .dest-cab{margin-bottom:48px}
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative}
+.etapas::before{content:"";position:absolute;left:10%;right:10%;top:32px;border-top:var(--linha)}
+.etapa{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.etapa-ico{position:relative;z-index:1;width:64px;height:64px;display:grid;place-items:center;border:var(--linha);border-radius:50%;background:var(--rosa);color:var(--tinta)}
+.etapa:nth-child(3n+2) .etapa-ico{background:var(--lavanda)}
+.etapa:nth-child(3n) .etapa-ico{background:var(--limao)}
+.etapa-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.etapa-n{font-size:34px;color:var(--vinho);margin:14px 0 2px}
+.etapa h3{font-size:23px;line-height:1.15;margin-bottom:10px}
+.etapa p{font-size:15px;line-height:1.5;max-width:220px}
 
 /* ---------- depoimentos ---------- */
 .depo{padding-bottom:100px}
@@ -345,6 +360,12 @@ section,.npag{scroll-margin-top:72px}
   .contato-grid,.contato-grid.sem-form{grid-template-columns:1fr}
   .contato-grid.sem-form .duvidas{grid-template-columns:1fr 1fr}
   .canvas-grid2{grid-template-columns:1fr}
+  .etapas{grid-template-columns:1fr;gap:30px;max-width:560px;margin:0 auto}
+  .etapas::before{left:32px;right:auto;top:32px;bottom:32px;border-top:0;border-left:var(--linha)}
+  .etapa{display:grid;grid-template-columns:64px 1fr;column-gap:20px;text-align:left;align-items:start}
+  .etapa-ico{grid-row:1 / span 3}
+  .etapa-n{margin:4px 0 0}
+  .etapa p{max-width:none}
 }
 @media (max-width:760px){
   .dest-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px 24px 20px;margin:0 -24px;scrollbar-width:none}
@@ -387,6 +408,7 @@ section,.npag{scroll-margin-top:72px}
   .campos{grid-template-columns:1fr}
   .duvidas,.contato-grid.sem-form .duvidas{grid-template-columns:1fr}
   .canvas{padding:64px 0 72px}
+  .processo{padding:64px 0 72px}
   .canvas-bloco{padding:22px 18px}
   .canvas-vitrine,.canvas-cta{margin-top:60px}
   .canvas-cta{padding:32px 18px;box-shadow:5px 5px 0 var(--tinta)}
@@ -569,6 +591,48 @@ section,.npag{scroll-margin-top:72px}
     </div>
   </section>
 
+  <!-- PROCESSO DE TRABALHO (textos em TEXTOS, no script) -->
+  <section id="processo" class="processo" aria-labelledby="processoTit">
+    <div class="wrap">
+      <div class="dest-cab">
+        <h2 class="cur" id="processoTit" data-t="prTit">Processo de trabalho</h2>
+        <p class="etq" data-t="prSub">Do briefing à entrega · 5 etapas</p>
+      </div>
+      <ol class="etapas">
+        <li class="etapa">
+          <span class="etapa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+          <span class="etapa-n cur">01</span>
+          <h3 data-t="prE1T">Imersão &amp; Direcionamento</h3>
+          <p data-t="prE1">Entendimento da marca, público e intenção estratégica do conteúdo.</p>
+        </li>
+        <li class="etapa">
+          <span class="etapa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l3.5-1 10-10-2.5-2.5-10 10z"/><path d="M13.5 8l2.5 2.5"/><path d="M4 20h8"/></svg></span>
+          <span class="etapa-n cur">02</span>
+          <h3 data-t="prE2T">Construção Narrativa</h3>
+          <p data-t="prE2">Definição do conceito criativo, hook e estrutura do vídeo com foco em conexão e retenção.</p>
+        </li>
+        <li class="etapa">
+          <span class="etapa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <span class="etapa-n cur">03</span>
+          <h3 data-t="prE3T">Produção Visual</h3>
+          <p data-t="prE3">Captação pensada para unir naturalidade, estética e experiência real com o produto.</p>
+        </li>
+        <li class="etapa">
+          <span class="etapa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></svg></span>
+          <span class="etapa-n cur">04</span>
+          <h3 data-t="prE4T">Edição &amp; Finalização</h3>
+          <p data-t="prE4">Ritmo, cortes e narrativa ajustados para gerar atenção, presença e fluidez visual.</p>
+        </li>
+        <li class="etapa">
+          <span class="etapa-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></span>
+          <span class="etapa-n cur">05</span>
+          <h3 data-t="prE5T">Entrega Estratégica</h3>
+          <p data-t="prE5">Conteúdo adaptado para redes sociais, campanhas pagas ou posicionamento de marca.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- 5. O QUE AS MARCAS FALAM (escondida enquanto DADOS.mostrarMarcas for false) -->
   <section id="depoimentos" class="depo">
     <div class="faixa-vinho mq" id="faixaVinho" aria-label="Marcas"></div>
@@ -687,6 +751,12 @@ const TEXTOS = {
     cvCtaTxt: 'Me manda o briefing da campanha e eu respondo com como posso te ajudar.',
     cvBtn: 'Enviar minha campanha ✦',
     cvBtnAria: 'enviar minha campanha de Canvas UGC por e-mail',
+    prTit: 'Processo de trabalho', prSub: 'Do briefing à entrega · 5 etapas',
+    prE1T: 'Imersão & Direcionamento', prE1: 'Entendimento da marca, público e intenção estratégica do conteúdo.',
+    prE2T: 'Construção Narrativa', prE2: 'Definição do conceito criativo, hook e estrutura do vídeo com foco em conexão e retenção.',
+    prE3T: 'Produção Visual', prE3: 'Captação pensada para unir naturalidade, estética e experiência real com o produto.',
+    prE4T: 'Edição & Finalização', prE4: 'Ritmo, cortes e narrativa ajustados para gerar atenção, presença e fluidez visual.',
+    prE5T: 'Entrega Estratégica', prE5: 'Conteúdo adaptado para redes sociais, campanhas pagas ou posicionamento de marca.',
     cvAssunto: 'Campanha de Canvas UGC',
     cvCorpo: n => `Oi, ${n}! Quero falar sobre uma campanha de Canvas UGC.\n\nNome da marca:\nRede social desejada:\nConstância de vídeos por semana:\nLink do briefing:\nPrazo:\n`
   },
@@ -733,6 +803,12 @@ const TEXTOS = {
     cvCtaTxt: 'Send me the campaign brief and I’ll reply with how I can help.',
     cvBtn: 'Send my campaign ✦',
     cvBtnAria: 'send my Canvas UGC campaign by email',
+    prTit: 'How I work', prSub: 'From brief to delivery · 5 steps',
+    prE1T: 'Immersion & Direction', prE1: 'Understanding the brand, the audience and the strategic intent of the content.',
+    prE2T: 'Narrative Building', prE2: 'Defining the creative concept, hook and video structure, focused on connection and retention.',
+    prE3T: 'Visual Production', prE3: 'Filming designed to bring together naturalness, aesthetics and a real experience with the product.',
+    prE4T: 'Editing & Finishing', prE4: 'Pacing, cuts and narrative tuned to create attention, presence and visual flow.',
+    prE5T: 'Strategic Delivery', prE5: 'Content adapted for social media, paid campaigns or brand positioning.',
     cvAssunto: 'Canvas UGC campaign',
     cvCorpo: n => `Hi, ${n}! I'd like to talk about a Canvas UGC campaign.\n\nBrand name:\nSocial platform:\nVideos per week:\nBrief link:\nDeadline:\n`
   }
@@ -762,7 +838,10 @@ function dadosNoIdioma() {
     sobreTexto: (D.sobreTexto || []).map((p, i) => ou((E.sobreTexto || [])[i], p)),
     diferenciais: (D.diferenciais || []).map((d, i) => ou((E.diferenciais || [])[i], d)),
     formatos: ou(E.formatos, D.formatos),
-    provas: (D.provas || []).map((p, i) => Object.assign({}, p, {rotulo: ou(((E.provas || [])[i] || {}).rotulo, p.rotulo)})),
+    provas: (D.provas || []).map((p, i) => {
+      const e = (E.provas || [])[i] || {};
+      return Object.assign({}, p, {rotulo: ou(e.rotulo, p.rotulo), numero: ou(e.numero, p.numero)});
+    }),
     duvidas: (D.duvidas || []).map((d, i) => {
       const e = (E.duvidas || [])[i] || {};
       return Object.assign({}, d, {pergunta: ou(e.pergunta, d.pergunta), resposta: ou(e.resposta, d.resposta)});
@@ -1291,11 +1370,10 @@ const DADOS = {
   // Frase do que você faz pela marca (capa e prévia do WhatsApp)
   frase: "Cada vídeo é um motivo a mais pro cliente confiar em você",
 
-  // 3 números curtos da capa. Preencha "numero" (ex.: "+80", "15", "5 dias")
+  // Números curtos da capa ("numero" em destaque, "rotulo" embaixo)
   provas: [
-    { numero: "", rotulo: "vídeos gravados",  dica: "ex.: +80" },
-    { numero: "", rotulo: "marcas atendidas", dica: "ex.: 15" },
-    { numero: "", rotulo: "prazo de entrega", dica: "ex.: 5 dias" }
+    { numero: "+100",    rotulo: "vídeos entregues" },
+    { numero: "10 dias", rotulo: "prazo de entrega" }
   ],
 
   // Fotos: coloque os arquivos na pasta midia com estes nomes
@@ -1408,10 +1486,10 @@ const DADOS = {
 
   // As 4 dúvidas do contato. Escreva a sua resposta em "resposta".
   duvidas: [
-    { pergunta: "Onde posso usar o conteúdo?",  resposta: "", dica: "ex.: no orgânico e em anúncios pagos" },
-    { pergunta: "Por quanto tempo?",            resposta: "", dica: "ex.: 3 meses de uso, renovável" },
-    { pergunta: "Tem exclusividade?",           resposta: "", dica: "ex.: sob consulta, por segmento e período" },
-    { pergunta: "Qual o prazo?",                resposta: "", dica: "ex.: até 5 dias úteis após aprovar o roteiro" }
+    { pergunta: "Onde posso usar o conteúdo?",  resposta: "Orgânico nas suas redes sociais & ADS sob negociação." },
+    { pergunta: "Por quanto tempo?",            resposta: "4 meses de uso, renovável." },
+    { pergunta: "Tem exclusividade?",           resposta: "Sob consulta, por segmento e período." },
+    { pergunta: "Qual o prazo?",                resposta: "Até 10 dias úteis após aprovar o roteiro ou chegada do produto (em caso de produtos físicos)." }
   ],
 
   // ===== VERSÃO EM INGLÊS (botão PT | EN no topo) =====
@@ -1441,11 +1519,10 @@ const DADOS = {
 
     formatos: ["UGC for ADS", "Unboxing", "Review", "Tutorial", "Native"],
 
-    // só o rótulo dos 3 números (o número em si vem de provas, lá em cima)
+    // rótulo (e número, se mudar em inglês) dos números da capa, mesma ordem de provas
     provas: [
-      { rotulo: "videos created" },
-      { rotulo: "brands served" },
-      { rotulo: "delivery time" }
+      { rotulo: "videos delivered" },
+      { numero: "10 days", rotulo: "delivery time" }
     ],
 
     // nome de cada nicho em inglês (à esquerda, o nome em português)
@@ -1466,10 +1543,10 @@ const DADOS = {
 
     // mesma ordem das duvidas
     duvidas: [
-      { pergunta: "Where can I use the content?", resposta: "" },
-      { pergunta: "For how long?",                resposta: "" },
-      { pergunta: "Is there exclusivity?",        resposta: "" },
-      { pergunta: "What's the turnaround?",       resposta: "" }
+      { pergunta: "Where can I use the content?", resposta: "Organic on your social media & ADS under negotiation." },
+      { pergunta: "For how long?",                resposta: "4 months of usage, renewable." },
+      { pergunta: "Is there exclusivity?",        resposta: "Upon request, by segment and period." },
+      { pergunta: "What's the turnaround?",       resposta: "Up to 10 business days after script approval or product arrival (for physical products)." }
     ]
   }
 };
