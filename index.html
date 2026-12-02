@@ -108,7 +108,7 @@ section,.npag{scroll-margin-top:72px}
 .camera::before{content:"";position:absolute;top:-6%;right:12%;width:15%;height:7%;border:var(--linha);border-bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(#f0f0f2,#9ea1a8)}
 .cam-marca{position:absolute;top:2.4%;left:6%;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .cam-tela{position:relative;flex:0 0 70%;border:6px solid #26262a;border-radius:8px;background:#111;overflow:hidden}
-.cam-tela img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cam-tela img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
 .cam-rec{position:absolute;top:6px;left:8px;z-index:2;font:700 12px/1 var(--sans);color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
 .cam-rec::first-letter{color:var(--coral)}
 .cam-ctrl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
@@ -118,9 +118,7 @@ section,.npag{scroll-margin-top:72px}
 .tirinha{position:absolute;right:1%;bottom:0;width:19%;z-index:3;transform:rotate(8deg);background:#111;padding:6% 5% 14%;display:flex;flex-direction:column;gap:5%;box-shadow:5px 6px 0 rgba(43,18,25,.18)}
 .tirinha .quadro{position:relative;aspect-ratio:1;overflow:hidden;background:#333}
 .tirinha img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.tirinha .quadro:nth-child(1) img{object-position:50% 15%}
-.tirinha .quadro:nth-child(2) img{object-position:40% 45%}
-.tirinha .quadro:nth-child(3) img{object-position:60% 75%}
+.polaroid-capa .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 
 .selo{position:absolute;left:0;top:1%;width:max(130px,25%);aspect-ratio:1;z-index:4}
 .selo svg{width:100%;height:100%;animation:gira 18s linear infinite}
@@ -159,7 +157,7 @@ section,.npag{scroll-margin-top:72px}
 .ficha-linha:last-of-type{border-bottom:0}
 .ficha-rot{display:block;font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:var(--vinho);margin-bottom:6px}
 .ficha-linha p+p{margin-top:8px}
-.ficha-nichos{font-size:40px;color:var(--vinho);padding-top:6px}
+.ficha-nichos{font-size:34px;line-height:1.15;color:var(--vinho);padding-top:6px}
 .difs li{position:relative;padding-left:28px;margin:6px 0}
 .difs li::before{content:"✦";position:absolute;left:4px;color:var(--coral)}
 .selo-metodo{display:inline-block;margin-top:16px;background:var(--limao);border:var(--linha);padding:8px 14px;font:700 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.1em}
@@ -231,6 +229,33 @@ section,.npag{scroll-margin-top:72px}
 .polaroid:nth-child(2n){transform:rotate(1.8deg)}
 .polaroid:nth-child(3n){transform:rotate(-1deg)}
 .polaroid figcaption{font-family:var(--cursiva);font-size:30px;line-height:1.1;text-align:center;padding:12px 6px 10px;min-height:56px}
+
+/* ---------- canvas ugc mensal ---------- */
+.canvas{padding:90px 0 100px}
+.canvas-cab{max-width:780px;margin-bottom:44px}
+.canvas-etq{display:inline-block;background:var(--limao);border:var(--linha);padding:4px 12px;margin-bottom:18px}
+.canvas-sub{font-size:17px;margin-top:16px;max-width:660px}
+.canvas-grid2{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:start}
+.canvas-bloco{border:var(--linha);background:#fff;padding:28px}
+.canvas-bloco h3{font-size:30px;margin-bottom:14px}
+.passos{counter-reset:passo;display:grid;gap:14px}
+.passos li{counter-increment:passo;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center}
+.passos li::before{content:counter(passo);display:grid;place-items:center;width:40px;height:40px;border:var(--linha);background:var(--limao);font:400 22px/1 var(--serif)}
+.duvidas.canvas-difs{grid-template-columns:repeat(3,1fr);margin-top:24px}
+.canvas-difs .duvida p{font-size:16px}
+.cv-emoji{display:block;font-size:30px;line-height:1;margin-bottom:10px}
+.canvas-vitrine{margin-top:84px}
+.canvas-vitrine .dest-cab{margin-bottom:40px}
+.canvas-vitrine .dest-cab .cur{font-size:clamp(52px,6vw,72px);color:var(--vinho);padding-top:.2em}
+.canvas-leg{font-size:16px;margin-top:6px}
+.canvas-videos{grid-template-columns:repeat(4,1fr);max-width:none;align-items:start;gap:28px}
+.canvas-videos .dcard{order:0}
+.dcard h4{font:400 24px/1.1 var(--serif);margin:14px 0 0}
+.canvas-cta{margin-top:80px;background:var(--rosa);border:var(--linha);box-shadow:8px 8px 0 var(--tinta);padding:44px 32px;text-align:center}
+.canvas-cta .cur{font-size:clamp(52px,6vw,76px);color:var(--vinho);padding-top:.2em}
+.canvas-cta p{font-size:17px;max-width:560px;margin:10px auto 26px}
+.canvas-cta .canvas-email{margin:16px auto 0;font-size:15px}
+.canvas-email a{font-weight:700;text-underline-offset:3px}
 
 /* ---------- depoimentos ---------- */
 .depo{padding-bottom:100px}
@@ -318,12 +343,15 @@ section,.npag{scroll-margin-top:72px}
   .trilho{grid-auto-columns:calc((100% - 24px)/2);gap:24px}
   .contato-grid,.contato-grid.sem-form{grid-template-columns:1fr}
   .contato-grid.sem-form .duvidas{grid-template-columns:1fr 1fr}
+  .canvas-grid2{grid-template-columns:1fr}
+  .canvas-videos{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
   .dest-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px 24px 20px;margin:0 -24px;scrollbar-width:none}
   .dest-grid::-webkit-scrollbar{display:none}
   .dcard{flex:0 0 58%;scroll-snap-align:center}
   .dcard-limao{order:0}
+  .duvidas.canvas-difs{grid-template-columns:1fr}
 }
 /* ---------- celular ---------- */
 @media (max-width:520px){
@@ -358,6 +386,11 @@ section,.npag{scroll-margin-top:72px}
   .form{padding:22px 18px}
   .campos{grid-template-columns:1fr}
   .duvidas,.contato-grid.sem-form .duvidas{grid-template-columns:1fr}
+  .canvas{padding:64px 0 72px}
+  .canvas-bloco{padding:22px 18px}
+  .canvas-vitrine,.canvas-cta{margin-top:60px}
+  .canvas-cta{padding:32px 18px;box-shadow:5px 5px 0 var(--tinta)}
+  .canvas-cta .btn{width:100%}
   .rodape{padding-bottom:92px}
   .player{padding:12px}
   .player-fechar{top:6px;right:6px}
@@ -384,6 +417,7 @@ section,.npag{scroll-margin-top:72px}
       <a href="#sobre" data-t="menuSobre">Sobre mim</a>
       <a href="#destaques" data-t="menuDest">Destaques</a>
       <a href="#nichos" data-t="menuNichos">Nichos</a>
+      <a href="#canvas" data-t="menuCanvas">Canvas UGC</a>
       <a href="#depoimentos" data-t="menuDepo">O que as marcas falam</a>
       <a class="btn btn-limao" href="#contato" data-t="falar">Falar comigo</a>
     </nav>
@@ -483,7 +517,55 @@ section,.npag{scroll-margin-top:72px}
     <div id="nichoPaginas"></div>
   </section>
 
-  <!-- 5. O QUE AS MARCAS FALAM -->
+  <!-- CANVAS UGC MENSAL (os textos ficam em TEXTOS, no script; os vídeos em DADOS.canvasVideos) -->
+  <section id="canvas" class="canvas" aria-labelledby="canvasTit">
+    <div class="wrap">
+      <div class="canvas-cab">
+        <p class="etq canvas-etq" data-t="cvEtq">canvas ugc mensal ✦</p>
+        <h2 id="canvasTit" data-t="cvTit">um perfil só da sua marca, alimentado todo mês</h2>
+        <p class="canvas-sub" data-t="cvSub">eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.</p>
+      </div>
+
+      <div class="canvas-grid2">
+        <div class="canvas-bloco">
+          <h3 data-t="cvOqueTit">o que é canvas ugc</h3>
+          <p data-t="cvOque">você escolhe a rede e a identidade do perfil. eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.</p>
+        </div>
+        <div class="canvas-bloco">
+          <h3 data-t="cvComoTit">como funciona</h3>
+          <ol class="passos">
+            <li data-t="cvP1">você me envia o briefing, os roteiros e a rede desejada</li>
+            <li data-t="cvP2">eu crio o perfil e adapto a estrutura à identidade da marca</li>
+            <li data-t="cvP3">aqueço a conta e mantenho o engajamento</li>
+            <li data-t="cvP4">publico na constância que você precisar, de 5 a 14+ vídeos por semana</li>
+          </ol>
+        </div>
+      </div>
+
+      <ul class="duvidas canvas-difs">
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🎬</span><p data-t="cvD1">alto volume: já entreguei 60 vídeos em um único mês</p></li>
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">📋</span><p data-t="cvD2">briefing e roteiro seguidos à risca, com a cara da sua marca</p></li>
+        <li class="duvida"><span class="cv-emoji" aria-hidden="true">🔥</span><p data-t="cvD3">aquecimento e engajamento de conta feitos por quem entende o jogo</p></li>
+      </ul>
+
+      <div class="canvas-vitrine">
+        <div class="dest-cab">
+          <h3 class="cur" data-t="cvVitTit">canvas ugc em ação</h3>
+          <p class="canvas-leg" data-t="cvVitLeg">vídeos que produzi para contas dedicadas de marcas</p>
+        </div>
+        <div class="dest-grid canvas-videos" id="canvasVideos"></div>
+      </div>
+
+      <div class="canvas-cta">
+        <h3 class="cur" data-t="cvCtaTit">tem uma campanha de canvas ugc?</h3>
+        <p data-t="cvCtaTxt">me manda o briefing da campanha e eu respondo com como posso te ajudar.</p>
+        <a class="btn btn-limao" id="canvasBtn" href="mailto:contato@liviabaungartner.com.br?subject=Campanha%20de%20Canvas%20UGC"><span data-t="cvBtn">enviar minha campanha ✦</span></a>
+        <p class="canvas-email"><a id="canvasEmail" href="mailto:contato@liviabaungartner.com.br">contato@liviabaungartner.com.br</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. O QUE AS MARCAS FALAM (escondida enquanto DADOS.mostrarMarcas for false) -->
   <section id="depoimentos" class="depo">
     <div class="faixa-vinho mq" id="faixaVinho" aria-label="Marcas"></div>
     <div class="wrap">
@@ -580,7 +662,29 @@ const TEXTOS = {
     fNome: 'Seu nome', fEmpresa: 'Empresa', fProduto: 'Produto', fPrazo: 'Prazo', fZap: 'WhatsApp',
     phProduto: 'o que você quer divulgar', phPrazo: 'ex.: até dia 20',
     enviar: 'Pedir orçamento', enviando: 'Enviando…', deNovo: 'Tentar de novo',
-    erro: 'Não consegui enviar agora. Me chama direto por aqui:', ok: 'Recebi! Te chamo em breve.'
+    erro: 'Não consegui enviar agora. Me chama direto por aqui:', ok: 'Recebi! Te chamo em breve.',
+    menuCanvas: 'Canvas UGC',
+    cvEtq: 'canvas ugc mensal ✦',
+    cvTit: 'um perfil só da sua marca, alimentado todo mês',
+    cvSub: 'eu crio e cuido de uma conta dedicada à sua marca: estrutura, aquecimento, constância e vídeos feitos pra chamar atenção e converter.',
+    cvOqueTit: 'o que é canvas ugc',
+    cvOque: 'você escolhe a rede e a identidade do perfil. eu abro a conta, monto a estrutura no padrão da sua marca e publico os vídeos a partir dos seus briefings e roteiros.',
+    cvComoTit: 'como funciona',
+    cvP1: 'você me envia o briefing, os roteiros e a rede desejada',
+    cvP2: 'eu crio o perfil e adapto a estrutura à identidade da marca',
+    cvP3: 'aqueço a conta e mantenho o engajamento',
+    cvP4: 'publico na constância que você precisar, de 5 a 14+ vídeos por semana',
+    cvD1: 'alto volume: já entreguei 60 vídeos em um único mês',
+    cvD2: 'briefing e roteiro seguidos à risca, com a cara da sua marca',
+    cvD3: 'aquecimento e engajamento de conta feitos por quem entende o jogo',
+    cvVitTit: 'canvas ugc em ação',
+    cvVitLeg: 'vídeos que produzi para contas dedicadas de marcas',
+    cvCtaTit: 'tem uma campanha de canvas ugc?',
+    cvCtaTxt: 'me manda o briefing da campanha e eu respondo com como posso te ajudar.',
+    cvBtn: 'enviar minha campanha ✦',
+    cvBtnAria: 'enviar minha campanha de Canvas UGC por e-mail',
+    cvAssunto: 'Campanha de Canvas UGC',
+    cvCorpo: n => `Oi, ${n}! Quero falar sobre uma campanha de Canvas UGC.\n\nNome da marca:\nRede social desejada:\nConstância de vídeos por semana:\nLink do briefing:\nPrazo:\n`
   },
   en: {
     topbar: '✦ Now booking new brands ✦',
@@ -604,7 +708,29 @@ const TEXTOS = {
     fNome: 'Your name', fEmpresa: 'Company', fProduto: 'Product', fPrazo: 'Deadline', fZap: 'WhatsApp',
     phProduto: 'what you want to promote', phPrazo: 'e.g. by the 20th',
     enviar: 'Request a quote', enviando: 'Sending…', deNovo: 'Try again',
-    erro: 'I couldn’t send it right now. Reach me here instead:', ok: 'Got it! I’ll get back to you soon.'
+    erro: 'I couldn’t send it right now. Reach me here instead:', ok: 'Got it! I’ll get back to you soon.',
+    menuCanvas: 'Canvas UGC',
+    cvEtq: 'monthly canvas ugc ✦',
+    cvTit: 'a profile just for your brand, fed every month',
+    cvSub: 'i create and manage an account dedicated to your brand: structure, warm-up, consistency and videos made to grab attention and convert.',
+    cvOqueTit: 'what is canvas ugc',
+    cvOque: 'you choose the platform and the profile’s identity. i open the account, set up the structure to your brand’s standards and post the videos based on your briefs and scripts.',
+    cvComoTit: 'how it works',
+    cvP1: 'you send me the brief, the scripts and the platform you want',
+    cvP2: 'i create the profile and adapt the structure to the brand’s identity',
+    cvP3: 'i warm up the account and keep the engagement going',
+    cvP4: 'i post as often as you need, from 5 to 14+ videos a week',
+    cvD1: 'high volume: i’ve delivered 60 videos in a single month',
+    cvD2: 'briefs and scripts followed to the letter, true to your brand',
+    cvD3: 'account warm-up and engagement handled by someone who knows the game',
+    cvVitTit: 'canvas ugc in action',
+    cvVitLeg: 'videos i produced for brands’ dedicated accounts',
+    cvCtaTit: 'got a canvas ugc campaign?',
+    cvCtaTxt: 'send me the campaign brief and i’ll reply with how i can help.',
+    cvBtn: 'send my campaign ✦',
+    cvBtnAria: 'send my Canvas UGC campaign by email',
+    cvAssunto: 'Canvas UGC campaign',
+    cvCorpo: n => `Hi, ${n}! I'd like to talk about a Canvas UGC campaign.\n\nBrand name:\nSocial platform:\nVideos per week:\nBrief link:\nDeadline:\n`
   }
 };
 function lerIdioma() {
@@ -628,6 +754,7 @@ function dadosNoIdioma() {
   return Object.assign({}, D, {
     frase: ou(E.frase, D.frase),
     nichosResumo: ou(E.nichosResumo, D.nichosResumo),
+    fichaNichos: ou(E.fichaNichos, D.fichaNichos),
     sobreTexto: (D.sobreTexto || []).map((p, i) => ou((E.sobreTexto || [])[i], p)),
     diferenciais: (D.diferenciais || []).map((d, i) => ou((E.diferenciais || [])[i], d)),
     formatos: ou(E.formatos, D.formatos),
@@ -706,6 +833,27 @@ function contato(D) {
   return null;
 }
 
+/* seção Canvas UGC mensal: vitrine de vídeos (mesmo card dos destaques) e e-mail pronto */
+function montarCanvas(D) {
+  if (!$('#canvas')) return;
+  const cores = ['rosa', 'limao', 'azul', 'limao'], adesivos = ['🎬', '📱', '✨', '🔥'];
+  $('#canvasVideos').innerHTML = (D.canvasVideos || []).map((v, i) => `
+    <article class="dcard dcard-${cores[i % 4]}">
+      <span class="sticker" aria-hidden="true">${adesivos[i % 4]}</span>
+      ${vbox(v.video, {titulo: v.titulo || `canvas ugc ${i + 1}`, poster: v.capa,
+        dica: 'Vídeo de Canvas UGC: coloque o arquivo em', caminho: v.video || `midia/canvas-${i + 1}.mp4`})}
+      ${v.titulo ? `<h4>${esc(v.titulo)}</h4>` : ''}
+    </article>`).join('');
+  const email = D.email || 'contato@liviabaungartner.com.br';
+  const primeiroNome = (D.nome || '').trim().split(/\s+/)[0] || '';
+  const btn = $('#canvasBtn');
+  btn.href = `mailto:${email}?subject=${encodeURIComponent(t('cvAssunto'))}&body=${encodeURIComponent(t('cvCorpo')(primeiroNome))}`;
+  btn.setAttribute('aria-label', t('cvBtnAria'));
+  const link = $('#canvasEmail');
+  link.href = `mailto:${email}`;
+  link.textContent = email;
+}
+
 function montar() {
   aplicarIdioma();
   const D = dadosNoIdioma();
@@ -732,9 +880,9 @@ function montar() {
   $('#camTela').innerHTML = foto(D.fotoCapa, t('fotoDe') + D.nome,
     'Retrato com rosto, luz natural e ambiente real. Sem selfie: a capa mostra o seu nível', 'midia/capa.jpg')
     + '<span class="cam-rec">● REC 00:15</span>';
-  $('#polaroidFoto').innerHTML = foto(D.fotoSobre, D.nome + t('diaADia'), 'Foto sua no dia a dia', 'midia/sobre.jpg');
-  $('#tirinha').innerHTML = [1, 2, 3].map(() =>
-    `<div class="quadro">${foto(D.fotoCapa, '', '', 'midia/capa.jpg', true)}</div>`).join('');
+  $('#polaroidFoto').innerHTML = foto(D.fotoPolaroid || D.fotoSobre, D.nome + t('diaADia'), 'Foto sua no dia a dia', 'midia/polaroid.jpg');
+  $('#tirinha').innerHTML = [0, 1, 2].map(i =>
+    `<div class="quadro">${foto((D.fotosTirinha || [])[i] || D.fotoCapa, '', '', `midia/tirinha-${i + 1}.jpg`, true)}</div>`).join('');
 
   /* faixa de formatos e nichos */
   const itensFaixa = [...(D.formatos || []), ...(D.nichos || []).map(n => n.rotulo.charAt(0).toUpperCase() + n.rotulo.slice(1))];
@@ -747,13 +895,19 @@ function montar() {
   const dicasSobre = ['quem você é e onde mora', 'sua rotina e por que as marcas do seu nicho combinam com você'];
   $('#sobreTexto').innerHTML = (D.sobreTexto || []).map((p, i) =>
     `<p>${txt(p,dicasSobre[i] || 'mais um parágrafo curto')}</p>`).join('');
-  $('#fichaNichos').innerHTML = txt(D.nichosResumo, 'seus nichos');
+  $('#fichaNichos').innerHTML = txt(D.fichaNichos || D.nichosResumo, 'seus nichos');
   $('#diferenciais').innerHTML = (D.diferenciais || []).map(d => `<li>${esc(d)}</li>`).join('');
+
+  /* marcas e depoimentos: guardados pra depois. Com DADOS.mostrarMarcas = false,
+     a faixa de marcas, a seção "O que as marcas falam" e o link do menu saem da página. */
+  if (!D.mostrarMarcas) {
+    ['#faixaMarcas', '#depoimentos', '#menu a[href="#depoimentos"]'].forEach(s => { const el = $(s); if (el) el.remove(); });
+  }
 
   /* faixa discreta de marcas (logo se tiver, senão o nome) */
   const marcas = D.marcas || [];
   const marcaHTML = m => `<span class="marca-item">${m.logo ? `<img src="${esc(m.logo)}" alt="${esc(m.nome)}">` : esc(m.nome)}</span>`;
-  if (!faixa($('#faixaMarcas'), marcas, marcaHTML, '')) {
+  if ($('#faixaMarcas') && !faixa($('#faixaMarcas'), marcas, marcaHTML, '')) {
     $('#faixaMarcas').innerHTML = `<p class="faixa-vazia">${lacunaTxt('Liste aqui as marcas que você já atendeu (DADOS.marcas) e, se tiver, os logos em midia/logos')}</p>`;
   }
 
@@ -798,8 +952,12 @@ function montar() {
     </div>`;
   }).join('');
 
+  /* canvas ugc mensal */
+  montarCanvas(D);
+
   /* depoimentos (nunca inventados) */
   const elogios = (D.elogios || []).length ? D.elogios : [{}, {}, {}];
+  if ($('#depoimentos')) {
   $('#depoTrilho').innerHTML = elogios.map((e, i) => {
     let corpo;
     if (e.texto) corpo = `<blockquote class="depo-frase">“${esc(e.texto)}”</blockquote>`;
@@ -816,6 +974,7 @@ function montar() {
   $('#marcasLista').innerHTML = marcas.length
     ? marcas.map(m => `<li>${esc(m.nome)}</li>`).join('')
     : `<li style="border:0;background:none;padding:0">${lacunaTxt('lista das marcas que você já atendeu (DADOS.marcas)')}</li>`;
+  }
 
   /* contato */
   const ct = contato(D);
@@ -943,8 +1102,10 @@ function ligar() {
   /* carrosséis dos nichos: setas + arrastar */
   $$('.npag').forEach(pag => carrossel($('.trilho', pag), $('.ant', pag), $('.prox', pag)));
 
-  /* carrossel de depoimentos */
-  const trilhoD = $('#depoTrilho'), slides = trilhoD.children.length;
+  /* carrossel de depoimentos (só se a seção estiver na página) */
+  const trilhoD = $('#depoTrilho');
+  if (trilhoD) {
+  const slides = trilhoD.children.length;
   let atual = 0;
   $('#depoPontos').innerHTML = Array.from({length: slides}, (_, i) =>
     `<button class="ponto" aria-label="Depoimento ${i + 1}" data-i="${i}"></button>`).join('');
@@ -957,6 +1118,7 @@ function ligar() {
   $('#depoProx').onclick = () => irPara(atual + 1);
   $('#depoPontos').onclick = e => { const b = e.target.closest('.ponto'); if (b) irPara(+b.dataset.i); };
   irPara(0);
+  }
 
   /* menu do celular */
   const tog = $('#navToggle'), menu = $('#menu');
@@ -1130,21 +1292,29 @@ const DADOS = {
   ],
 
   // Fotos: coloque os arquivos na pasta midia com estes nomes
-  fotoCapa: "midia/capa.jpg",   // retrato com rosto, luz natural, ambiente real
-  fotoSobre: "midia/sobre.jpg", // você no dia a dia
-
-  // Texto do Sobre mim, em primeira pessoa. Cada item é um parágrafo curto.
-  // O segundo está vazio: conte sua rotina e por que as marcas dos seus nichos combinam com você.
-  sobreTexto: [
-    "Oi! Eu sou a Livia, moro em Curitiba e crio vídeos UGC de aplicativos e plataformas, eletrônicos, gastronomia e lugares, autocuidado e fashion.",
-    ""
+  fotoCapa: "midia/capa.jpg",         // foto da tela da câmera, na capa (e da prévia no WhatsApp)
+  fotoPolaroid: "midia/polaroid.jpg", // polaroid branca atrás da câmera
+  fotosTirinha: [                     // as 3 fotos da tirinha preta (aparecem em preto e branco)
+    "midia/tirinha-1.jpg",
+    "midia/tirinha-2.jpg",
+    "midia/tirinha-3.jpg"
   ],
+  fotoSobre: "midia/sobre.jpg",       // você no dia a dia (celular do Sobre mim)
+
+  // Texto do Sobre mim ("quem eu sou"), em primeira pessoa. Cada item é um parágrafo.
+  sobreTexto: [
+    "Produzo conteúdos UGC que transformam produtos em experiências reais. Como acadêmica de Medicina, uno tecnologia, wellness, beleza e lifestyle em narrativas que refletem uma rotina de alta performance, tornando marcas parte do cotidiano de forma natural e estratégica.",
+    "Cada conteúdo é pensado para gerar identificação antes da conversão, combinando direção criativa, estética refinada e autenticidade para fortalecer a presença digital das marcas."
+  ],
+
+  // Nichos que aparecem na ficha do Sobre mim (a capa usa o nichosResumo, lá em cima)
+  fichaNichos: "aplicativos, plataformas, eletrônicos, gastronomia, autocuidado, fashion, beleza e wellness",
 
   // Seus 3 diferenciais
   diferenciais: [
-    "Estudo a dor do cliente da marca antes de pensar no vídeo.",
-    "Roteiro meu, aprovado pela marca antes de gravar.",
-    "Edição pronta pra anúncio, com gancho forte e som tratado."
+    "Gravo em português e inglês, com a mesma naturalidade.",
+    "Sou estudante de medicina, então falo de apps de estudo como quem realmente usa.",
+    "Três anos criando conteúdo me ensinaram o que faz alguém salvar e compartilhar."
   ],
 
   // Formatos que você grava (rolam na faixa lilás junto com os nichos)
@@ -1197,6 +1367,21 @@ const DADOS = {
     ]}
   ],
 
+  // ===== CANVAS UGC MENSAL: vitrine "canvas ugc em ação" =====
+  // 4 vídeos verticais. Pode ser arquivo .mp4 (na pasta midia) ou link do YouTube.
+  // Enquanto o arquivo não existir, o lugar aparece listrado com o caminho esperado.
+  //   titulo: opcional (aparece embaixo do vídeo) · capa: imagem opcional antes de tocar
+  canvasVideos: [
+    { titulo: "", video: "midia/canvas-1.mp4", capa: "" }, // TODO: troque pelo seu 1º vídeo de Canvas UGC
+    { titulo: "", video: "midia/canvas-2.mp4", capa: "" }, // TODO: troque pelo seu 2º vídeo de Canvas UGC
+    { titulo: "", video: "midia/canvas-3.mp4", capa: "" }, // TODO: troque pelo seu 3º vídeo de Canvas UGC
+    { titulo: "", video: "midia/canvas-4.mp4", capa: "" }  // TODO: troque pelo seu 4º vídeo de Canvas UGC
+  ],
+
+  // Marcas e depoimentos: o layout está guardado. true = mostra de novo a faixa de
+  // marcas (depois do Sobre mim), a seção "O que as marcas falam" e o link no menu.
+  mostrarMarcas: false,
+
   // Depoimentos REAIS de marcas. Nunca invente.
   //   texto: a frase da marca · marca: nome · detalhe: contexto (produto, formato)
   //   print: em vez do texto, pode ser a imagem do print (ex.: "midia/print1.jpg")
@@ -1230,15 +1415,17 @@ const DADOS = {
 
     // mesma ordem dos parágrafos do sobreTexto
     sobreTexto: [
-      "Hi! I'm Livia, a UGC creator based in Curitiba, Brazil, making videos for apps and platforms, electronics, food and places, self-care and fashion brands.",
-      ""
+      "I create UGC content that turns products into real experiences. As a medical student, I bring together tech, wellness, beauty and lifestyle in stories that reflect a high-performance routine, making brands part of everyday life in a natural, strategic way.",
+      "Every piece of content is designed to build connection before conversion, combining creative direction, refined aesthetics and authenticity to strengthen brands' digital presence."
     ],
+
+    fichaNichos: "apps, platforms, electronics, food, self-care, fashion, beauty and wellness",
 
     // mesma ordem dos diferenciais
     diferenciais: [
-      "I study the pain points of the brand's customers before planning the video.",
-      "My own script, approved by the brand before filming.",
-      "Ad-ready editing, with a strong hook and clean audio."
+      "I film in Portuguese and English, just as naturally.",
+      "I'm a medical student, so I talk about study apps as someone who actually uses them.",
+      "Three years of creating content taught me what makes people save and share."
     ],
 
     formatos: ["UGC for ADS", "Unboxing", "Review", "Tutorial", "Native"],
