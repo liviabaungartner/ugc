@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livia Baungartner · portfólio UGC</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://liviabaungartner.com.br/">
+<!-- O portfólio mudou de endereço: liviabaungartner.com.br
+     Este arquivo leva quem abrir um link antigo pro endereço novo, mantendo
+     o resto do link (?lang=en, ?c=nicho e #seção). -->
+<script>
+(function () {
+  var NOVO = 'https://liviabaungartner.com.br';
+  var caminho = location.pathname.replace(/^\/ugc(\/|$)/, '/').replace(/index\.html$/, '');
+  var q = new URLSearchParams(location.search);
+  var ingles = (q.get('lang') || '').toLowerCase() === 'en';
+  q.delete('lang');
+  if (ingles && caminho.indexOf('/en/') !== 0) caminho = '/en' + (caminho === '/' ? '/' : caminho);
+  var resto = q.toString();
+  location.replace(NOVO + caminho + (resto ? '?' + resto : '') + location.hash);
+})();
+</script>
+<meta http-equiv="refresh" content="0; url=https://liviabaungartner.com.br/">
+<meta property="og:title" content="Livia Baungartner · portfólio UGC">
+<meta property="og:description" content="Cada vídeo é um motivo a mais pro cliente confiar em você">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liviabaungartner.com.br/">
+<meta property="og:image" content="https://liviabaungartner.com.br/midia/og-livia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFFCF4;color:#2B1219;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}a{color:#5E1A2F;font-weight:700}</style>
+</head>
+<body>
+<p>O portfólio da Livia mudou de endereço.<br>
+<a href="https://liviabaungartner.com.br/">liviabaungartner.com.br</a></p>
+</body>
+</html>
